@@ -1,0 +1,71 @@
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #0b0b0b, #1f1f1f);
+  color: #ffc107;
+  padding: 80px 0;
+}
+
+.hero h1 {
+  color: #ffc107;
+  font-weight: 700;
+}
+
+.hero p {
+  color: #e5e5e5;
+}
+
+/* INFO SECTION */
+.how-it-works {
+  background: #f5f5f5;
+  padding: 70px 0;
+}
+
+.info-card h5 {
+  color: #0b0b0b;
+  font-weight: 600;
+}
+
+.info-card p {
+  color: #555;
+}
+
+/* FORM SECTION */
+.services {
+  background: #ffffff;
+  padding: 70px 0;
+}
+
+.service-card {
+  background: #1f1f1f;
+  color: #e5e5e5;
+  border-left: 5px solid #ffc107;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+}
+
+.service-card label {
+  color: #ffc107;
+  font-weight: 500;
+}
+
+.service-card input,
+.service-card textarea {
+  border-radius: 6px;
+}
+
+/* CTA */
+.cta {
+  background: #0b0b0b;
+  color: #ffc107;
+  padding: 80px 0;
+}
+
+.cta h2 {
+  color: #ffc107;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 32px;
+  }
+}

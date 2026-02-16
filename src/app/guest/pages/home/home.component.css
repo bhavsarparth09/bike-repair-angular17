@@ -1,0 +1,66 @@
+/* HERO SECTION */
+.hero {
+  background: linear-gradient(135deg, #0b0b0b, #1f1f1f);
+  color: #ffc107;
+}
+
+.hero h1 {
+  color: #ffc107;
+}
+
+.hero p {
+  color: #e5e5e5;
+}
+
+/* HOW IT WORKS SECTION */
+.how-it-works {
+  background: #f5f5f5;
+}
+
+.step-card {
+  border-top: 5px solid #ffc107;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+}
+
+.step-number {
+  display: inline-block;
+  width: 35px;
+  height: 35px;
+  line-height: 35px;
+  border-radius: 50%;
+  background: #0b0b0b;
+  color: #ffc107;
+  font-weight: bold;
+}
+
+/* SERVICES SECTION */
+.services {
+  background: #ffffff;
+}
+
+.service-card {
+  background: #1f1f1f;
+  color: #e5e5e5;
+  border-left: 5px solid #ffc107;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+}
+
+.service-card h5 {
+  color: #ffc107;
+}
+
+/* WHY US SECTION */
+.why-us {
+  background: #f5f5f5;
+  color: #0b0b0b;
+}
+
+/* CTA SECTION */
+.cta {
+  background: #0b0b0b;
+  color: #ffc107;
+}
+
+.cta h2 {
+  color: #ffc107;
+}

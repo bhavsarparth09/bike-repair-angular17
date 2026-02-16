@@ -1,0 +1,102 @@
+/* HERO SECTION */
+.hero {
+  background: linear-gradient(135deg, #0b0b0b, #1f1f1f);
+  color: #ffc107;
+  padding: 80px 0;
+}
+
+.hero h1 {
+  color: #ffc107;
+  font-weight: 700;
+}
+
+.hero p {
+  color: #e5e5e5;
+  font-size: 18px;
+}
+
+/* ABOUT INTRO */
+.how-it-works {
+  background: #f5f5f5;
+  padding: 70px 0;
+}
+
+.how-it-works h2 {
+  color: #0b0b0b;
+}
+
+.how-it-works p {
+  color: #444;
+  line-height: 1.7;
+}
+
+/* STORY / CARDS */
+.services {
+  background: #ffffff;
+  padding: 70px 0;
+}
+
+.service-card {
+  background: #1f1f1f;
+  color: #e5e5e5;
+  border-left: 5px solid #ffc107;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+}
+
+.service-card h5 {
+  color: #ffc107;
+  margin-bottom: 10px;
+}
+
+/* WHY US */
+.why-us {
+  background: #f5f5f5;
+  color: #0b0b0b;
+  padding: 70px 0;
+}
+
+.why-us h5 {
+  font-weight: 600;
+}
+
+.why-us p {
+  color: #555;
+}
+
+/* CTA */
+.cta {
+  background: #0b0b0b;
+  color: #ffc107;
+  padding: 80px 0;
+}
+
+.cta h2 {
+  color: #ffc107;
+  font-weight: 700;
+}
+
+.cta p {
+  color: #e5e5e5;
+}
+
+/* BUTTON */
+button.btn-warning {
+  font-weight: 600;
+  border-radius: 30px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .cta h2 {
+    font-size: 28px;
+  }
+}

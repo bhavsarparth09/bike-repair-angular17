@@ -1,0 +1,83 @@
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #0b0b0b, #1f1f1f);
+  color: #ffc107;
+  padding: 80px 0;
+}
+
+.hero h1 {
+  color: #ffc107;
+  font-weight: 700;
+}
+
+.hero p {
+  color: #e5e5e5;
+}
+
+/* STEPS */
+.how-it-works {
+  background: #f5f5f5;
+  padding: 70px 0;
+}
+
+.step-card {
+  border-top: 5px solid #ffc107;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-6px);
+}
+
+.step-number {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  border-radius: 50%;
+  background: #0b0b0b;
+  color: #ffc107;
+  font-weight: bold;
+}
+
+/* DETAILS */
+.services {
+  background: #ffffff;
+  padding: 70px 0;
+}
+
+.service-card {
+  background: #1f1f1f;
+  color: #e5e5e5;
+  border-left: 5px solid #ffc107;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+}
+
+.service-card h5 {
+  color: #ffc107;
+}
+
+/* CTA */
+.cta {
+  background: #0b0b0b;
+  color: #ffc107;
+  padding: 80px 0;
+}
+
+.cta h2 {
+  color: #ffc107;
+  font-weight: 700;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 32px;
+  }
+}

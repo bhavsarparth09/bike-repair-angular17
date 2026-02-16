@@ -1,0 +1,4 @@
+.guest-content {
+  margin-top: 75px; /* navbar height */
+  min-height: calc(100vh - 75px);
+}

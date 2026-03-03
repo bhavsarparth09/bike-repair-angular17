@@ -1,0 +1,109 @@
+<!-- HERO SECTION -->
+<section class="hero text-center text-white py-5">
+    <div class="container">
+        <h1 class="display-5 fw-bold">
+            Welcome Back, {{ userName }} 👋
+        </h1>
+        <p class="lead text-light">Manage your bike services easily from here</p>
+        <div class="mt-4">
+            <a routerLink="/user/bookings" routerLinkActive="active" class="btn btn-warning btn-lg me-2">
+                Book New Service
+            </a>
+            <a routerLink="/user/history" routerLinkActive="active" class="btn btn-outline-light btn-lg">
+                My Bookings
+            </a>
+        </div>
+    </div>
+</section>
+<!-- SERVICE TRACKING -->
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works py-5">
+    <div class="container text-center">
+        <h2 class="mb-4">How It Works</h2>
+        <div class="row justify-content-center g-4">
+            <div class="col-md-4">
+                <div class="card step-card">
+                    <div class="card-body">
+                        <span class="step-number mb-3">1</span>
+                        <h5>Select Service</h5>
+                        <p>Choose the bike repair service you need</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card step-card">
+                    <div class="card-body">
+                        <span class="step-number mb-3">2</span>
+                        <h5>Book Slot</h5>
+                        <p>Select date, time & location</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card step-card">
+                    <div class="card-body">
+                        <span class="step-number mb-3">3</span>
+                        <h5>Track & Repair</h5>
+                        <p>Track your service in real-time</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- QUICK ACTIONS -->
+<section class="services py-5 bg-light">
+    <div class="container text-center">
+        <h2 class="mb-4">Quick Actions</h2>
+
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card service-card h-100">
+                    <div class="card-body">
+                        <h5>Book Service</h5>
+                        <p>Schedule a new repair</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card service-card h-100">
+                    <div class="card-body">
+                        <h5>My Bookings</h5>
+                        <p>View all your service requests</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card service-card h-100">
+                    <div class="card-body">
+                        <h5>Service History</h5>
+                        <p>Past repairs & invoices</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card service-card h-100">
+                    <div class="card-body">
+                        <h5>Profile</h5>
+                        <p>Manage personal details</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- CTA -->
+<section class="cta text-center py-5">
+    <div class="container">
+        <h2 class="mb-3">Need Another Service?</h2>
+        <a routerLink="/user/bookings" routerLinkActive="active" class="btn btn-warning btn-lg">
+            Book Service Now
+        </a>
+    </div>
+</section>

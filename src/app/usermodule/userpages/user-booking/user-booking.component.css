@@ -1,0 +1,106 @@
+/* Same dark gradient as login */
+.booking-section {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0b0b0b, #1f1f1f);
+}
+
+/* Booking card */
+.booking-card {
+    background: #ffffff;
+}
+
+.booking-card h3 {
+    font-weight: 700;
+    color: #0b0b0b;
+}
+
+.booking-card .form-control,
+.booking-card .form-select {
+    border-radius: 10px;
+}
+
+.booking-card button {
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+/* Section background */
+.booking-section {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8f9fa, #fff3cd);
+}
+
+/* Card styling */
+.booking-card {
+    background: #ffffff;
+    border-radius: 14px;
+    border: none;
+}
+
+/* Headings */
+.booking-card h3 {
+    font-weight: 600;
+    color: #212529;
+}
+
+.booking-card p {
+    font-size: 14px;
+}
+
+/* Inputs & selects */
+.form-control,
+.form-select {
+    height: 48px;
+    border-radius: 10px;
+    border: 1px solid #dee2e6;
+    padding: 10px 14px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #ffc107;
+    box-shadow: 0 0 0 0.15rem rgba(255, 193, 7, 0.25);
+}
+
+/* Textarea */
+textarea.form-control {
+    height: auto;
+    resize: none;
+}
+
+/* Labels */
+.form-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #495057;
+}
+
+/* Radio buttons */
+.form-check-input {
+    cursor: pointer;
+}
+
+.form-check-label {
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Button */
+.btn-warning {
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.btn-warning:hover {
+    background-color: #ffca2c;
+}
+
+/* Mobile spacing */
+@media (max-width: 576px) {
+    .booking-card {
+        padding: 24px !important;
+    }
+}

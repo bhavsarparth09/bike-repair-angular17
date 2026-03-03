@@ -1,58 +1,103 @@
-<section class="register-section">
-  <div class="register-container">
-    <div class="register-card">
+<section class="register-page">
+  <div class="register-box">
 
-      <h2>Register to BikeCare</h2>
+    <h2>Create Account</h2>
+    <p class="subtitle">Register to continue to BikeCare</p>
 
-      <!-- FORM START -->
-      <form (ngSubmit)="register()" #registerForm="ngForm">
+    <form (ngSubmit)="register(registerForm)" #registerForm="ngForm" novalidate>
 
-        <div class="form-group">
-          <label>Full Name</label>
-          <input
-            type="text"
-            name="name"
-            [(ngModel)]="userData.name"
-            required
-          >
+      <!-- Name -->
+      <div class="row">
+        <div class="form-group" [class.invalid]="registerForm.submitted && fname.invalid">
+          <label>First Name</label>
+          <input type="text" name="fname" [(ngModel)]="userData.fname" #fname="ngModel" required>
+          <small *ngIf="registerForm.submitted && fname.invalid">Required</small>
         </div>
 
-        <div class="form-group">
+        <div class="form-group" [class.invalid]="registerForm.submitted && lname.invalid">
+          <label>Last Name</label>
+          <input type="text" name="lname" [(ngModel)]="userData.lname" #lname="ngModel" required>
+          <small *ngIf="registerForm.submitted && lname.invalid">Required</small>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="row">
+        <div class="form-group" [class.invalid]="registerForm.submitted && mnumber.invalid">
+
+          <label>Mobile Number</label>
+
+          <input type="tel" name="mnumber" [(ngModel)]="userData.mnumber" #mnumber="ngModel" required
+            pattern="^[6-9][0-9]{9}$" maxlength="10" placeholder="Enter 10-digit mobile number" inputmode="numeric"
+            (keypress)="($event.charCode >= 48 && $event.charCode <= 57)" required />
+
+          <!-- Required -->
+          <small *ngIf="registerForm.submitted && mnumber.errors?.['required']">
+            Mobile number is required
+          </small>
+
+          <!-- Format -->
+          <small *ngIf="registerForm.submitted && mnumber.errors?.['pattern']">
+            Enter a valid Indian mobile number
+          </small>
+
+        </div>
+
+        <div class="form-group" [class.invalid]="registerForm.submitted && email.invalid">
           <label>Email</label>
-          <input
-            type="email"
-            name="email"
-            [(ngModel)]="userData.email"
-            required
-          >
+          <input type="email" name="email" [(ngModel)]="userData.email" #email="ngModel" required
+            pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" required>
+          <small *ngIf="registerForm.submitted && email.errors?.['required']">
+            Email is required
+          </small>
+          <small *ngIf="registerForm.submitted && email.errors?.['pattern']">
+            Enter a valid email
+          </small>
         </div>
+      </div>
 
-        <div class="form-group">
+      <!-- Address -->
+      <div class="form-group" [class.invalid]="registerForm.submitted && address.invalid">
+        <label>Address</label>
+        <input type="text" name="address" [(ngModel)]="userData.address" #address="ngModel" required>
+        <small *ngIf="registerForm.submitted && address.invalid">Required</small>
+      </div>
+
+      <!-- Password -->
+      <div class="row">
+        <div class="form-group" [class.invalid]="registerForm.submitted && password.invalid">
           <label>Password</label>
-          <input
-            type="password"
-            name="password"
-            [(ngModel)]="userData.password"
-            required
-          >
+          <input type="password" name="password" [(ngModel)]="userData.password" #password="ngModel" minlength="6"
+            required>
+          <small *ngIf="registerForm.submitted && password.invalid">
+            Minimum 6 characters
+          </small>
         </div>
 
-        <button
-          type="submit"
-          class="register-btn"
-          [disabled]="registerForm.invalid"
-        >
-          Register
-        </button>
+        <div class="form-group"
+          [class.invalid]="registerForm.submitted && (confirmPassword.invalid || passwordMismatch)">
+          <label>Confirm Password</label>
+          <input type="password" name="confirmPassword" [(ngModel)]="confirmPasswordValue" #confirmPassword="ngModel"
+            required>
+          <small *ngIf="registerForm.submitted && confirmPassword.invalid">
+            Required
+          </small>
+          <small *ngIf="registerForm.submitted && passwordMismatch">
+            Passwords do not match
+          </small>
+        </div>
+      </div>
 
-      </form>
-      <!-- FORM END -->
+      <button type="submit" class="btn-primary">
+        Register
+      </button>
 
-      <p class="bottom-text">
-        Already have an account?
-        <a routerLink="/login">Login</a>
-      </p>
+    </form>
 
-    </div>
+    <p class="footer-text">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+
   </div>
 </section>

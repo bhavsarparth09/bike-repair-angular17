@@ -4,9 +4,9 @@
     <h1 class="display-4 fw-bold">Bike Repair at Your Doorstep</h1>
     <p class="lead text-light">Book trusted bike mechanics near you in just a few clicks</p>
     <div class="mt-4">
-     <a routerLink="/login" class="btn btn-warning btn-lg me-2">
-  Get Started
-</a>
+      <a routerLink="/login" class="btn btn-warning btn-lg me-2">
+        Get Started
+      </a>
 
     </div>
   </div>
@@ -90,15 +90,58 @@
 </section>
 
 <!-- WHY CHOOSE US -->
-<section class="why-us py-5">
-  <div class="container text-center">
-    <h2 class="mb-4">Why Choose Us?</h2>
-    <ul class="list-unstyled">
-      <li class="mb-2 fs-5">✔ Verified Mechanics</li>
-      <li class="mb-2 fs-5">✔ Affordable Pricing</li>
-      <li class="mb-2 fs-5">✔ Fast Doorstep Service</li>
-      <li class="mb-2 fs-5">✔ Easy Online Booking</li>
-    </ul>
+<section class="why-us-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Why Choose BikeCare?</h2>
+      <p class="section-subtitle">
+        We provide reliable, affordable and professional bike servicing at your doorstep.
+      </p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="icon-box">
+            <i class="fas fa-user-check"></i>
+          </div>
+          <h5>Verified Mechanics</h5>
+          <p>Certified professionals with years of hands-on experience.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="icon-box">
+            <i class="fas fa-tags"></i>
+          </div>
+          <h5>Affordable Pricing</h5>
+          <p>Transparent pricing with no hidden charges.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="icon-box">
+            <i class="fas fa-motorcycle"></i>
+          </div>
+          <h5>Quick Service</h5>
+          <p>Quick and convenient bike repair.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="icon-box">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <h5>Easy Booking</h5>
+          <p>Book your service online in just a few clicks.</p>
+        </div>
+      </div>
+
+    </div>
   </div>
 </section>
 
@@ -109,3 +152,65 @@
     <a routerLink="/registration" class="btn btn-warning btn-lg">Book Now</a>
   </div>
 </section>
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- Brand Info -->
+      <div class="col-md-4">
+        <h4 class="footer-logo">BikeCare</h4>
+        <p class="footer-text">
+          Professional bike repair and servicing at your doorstep.
+          Reliable mechanics. Affordable pricing. Easy booking.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-2">
+        <h5 class="footer-heading">Quick Links</h5>
+        <ul class="footer-links">
+          <li><a routerLink="/">Home</a></li>
+          <li><a routerLink="/services">Services</a></li>
+          <li><a routerLink="/booking">Book Service</a></li>
+          <li><a routerLink="/login">Login</a></li>
+          <li><a routerLink="/registration">Register</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="col-md-3">
+        <h5 class="footer-heading">Our Services</h5>
+        <ul class="footer-links">
+          <li><a routerLink="/services">General Service</a></li>
+          <li><a routerLink="/services">Brake Repair</a></li>
+          <li><a routerLink="/services">Chain & Gear</a></li>
+          <li><a routerLink="/services">Flat Tyre Repair</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3">
+        <h5 class="footer-heading">Contact Us</h5>
+        <p class="footer-contact">
+          📍 Mumbai, India <br>
+          📞 +91 98765 43210 <br>
+          <!-- ✉ support@bikecare.com -->
+        </p>
+
+        <div class="social-icons mt-3">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom text-center">
+    <p>© 2026 BikeCare. All Rights Reserved.</p>
+  </div>
+</footer>

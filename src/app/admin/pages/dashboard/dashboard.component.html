@@ -1,0 +1,85 @@
+<div class="container-fluid">
+
+    <h2 class="mb-4">Admin Dashboard</h2>
+
+    <!-- ================= STATS CARDS ================= -->
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+            <div class="card stat-card shadow-sm">
+                <h6>Total Users</h6>
+                <h2>{{ totalUsers }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card stat-card shadow-sm">
+                <h6>Total Bookings</h6>
+                <h2>{{ totalBookings }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card stat-card shadow-sm">
+                <h6>Total Revenue</h6>
+                <h2>₹ {{ totalRevenue }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= RECENT BOOKINGS ================= -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            Recent Bookings
+        </div>
+
+        <div class="card-body p-0">
+            <table class="table table-striped mb-0">
+                <thead>
+                    <tr>
+                        <th>Bike Brand</th>
+                        <th>Bike Model</th>
+                        <th>Bike Number</th>
+                        <th>Service Type</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let booking of recentBookings">
+                        <td>{{ booking.bike_brand }}</td>
+                        <td>{{ booking.bike_model }}</td>
+                        <td>{{ booking.bike_number }}</td>
+                        <td>{{ booking.service_type }}</td>
+                        <td>
+                            <span class="badge bg-success" *ngIf="booking.booking_status === 'Completed'">
+                                Completed
+                            </span>
+
+                            <span class="badge bg-warning text-dark" *ngIf="booking.booking_status === 'Pending'">
+                                Pending
+                            </span>
+
+                            <span class="badge bg-info" *ngIf="booking.booking_status === 'In Progress'">
+                                In Progress
+                            </span>
+
+                            <span class="badge bg-danger" *ngIf="booking.booking_status === 'Cancelled'">
+                                Cancelled
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr *ngIf="recentBookings.length === 0">
+                        <td colspan="5" class="text-center p-3">
+                            No recent bookings
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+</div>

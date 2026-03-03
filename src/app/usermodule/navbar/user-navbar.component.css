@@ -1,0 +1,35 @@
+.navbar {
+    background-color: #000000;
+    /* Black navbar */
+}
+
+.navbar .nav-link {
+    color: #ffc107;
+    /* Yellow links */
+}
+
+.navbar .nav-link.active {
+    font-weight: bold;
+    border-bottom: 2px solid #ffc107;
+}
+
+.navbar .btn-warning {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.navbar .btn-warning:hover {
+    background-color: #e6b800;
+    color: #000;
+}
+
+.navbar .btn-outline-light {
+    color: #ffc107;
+    border-color: #ffc107;
+}
+
+.navbar .btn-outline-light:hover {
+    color: #000;
+    background-color: #ffc107;
+    border-color: #ffc107;
+}

@@ -1,48 +1,72 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
-import { RouterModule } from '@angular/router';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { RouterModule, Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+
 @Component({
   selector: 'app-registration',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, RouterModule],
   templateUrl: './registration.component.html',
-  styleUrls: ['./registration.component.css'] 
+  styleUrls: ['./registration.component.css']
 })
 export class RegistrationComponent {
 
   userData = {
-    name: '',
+    fname: '',
+    lname: '',
+    mnumber: '',
     email: '',
+    address: '',
     password: ''
   };
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private toastr: ToastrService,
+    private router: Router
+  ) { }
+  confirmPasswordValue = '';
 
-  register() {
-  console.log('Sending data:', this.userData);
+  get passwordMismatch(): boolean {
+    return (
+      !!this.confirmPasswordValue &&
+      this.confirmPasswordValue !== this.userData.password
+    );
+  }
+  register(form: any) {
 
-  this.http.post(
-    'http://localhost:5000/api/users/registration',
-    this.userData
-  ).subscribe({
-    next: (res) => {
-      console.log('SUCCESS:', res);
-      alert('Registration successful ✅');
-    },
-    error: (err) => {
-      console.error('FULL ERROR:', err);
-
-      // 👇 THIS LINE IS THE KEY
-      alert(
-        err.error?.message ||
-        err.message ||
-        'Registration failed ❌'
-      );
+    // 🔴 Stop if form is invalid
+    if (form.invalid) {
+      this.toastr.error('Please fix the errors in the form', 'Invalid Form');
+      return;
     }
-  });
-}
 
+    // 🔴 Stop if passwords mismatch
+    if (this.passwordMismatch) {
+      this.toastr.error('Passwords do not match', 'Invalid');
+      return;
+    }
 
+    this.http.post(
+      'http://localhost:5000/api/users/registration',
+      this.userData
+    ).subscribe({
+      next: () => {
+        this.toastr.success('Registration successful 🎉', 'Success');
+
+        setTimeout(() => {
+          this.router.navigate(['/login']);
+        }, 1200);
+      },
+      error: (err) => {
+        this.toastr.error(
+          err.error?.message || 'Registration failed ❌',
+          'Error'
+        );
+      }
+    });
+  }
 }

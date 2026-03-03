@@ -1,0 +1,54 @@
+<div class="container-fluid">
+
+    <h2 class="mb-4">All Bookings</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+
+            <table class="table table-striped table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Owner Name</th>
+                        <th>Bike</th>
+                        <th>Bike Number</th>
+                        <th>Service</th>
+                        <th>Problem Description</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let booking of bookings">
+                        <td>
+                            {{ booking.user_id?.fname }} {{ booking.user_id?.lname }}
+                        </td>
+                        <td>{{ booking.bike_brand }} {{ booking.bike_model }}</td>
+                        <td>{{ booking.bike_number }}</td>
+                        <td>{{ booking.service_type }}</td>
+                        <td>{{ booking.problem_desc || '—' }}</td>
+                        <td>
+                            <span class="badge" [ngClass]="{
+      'bg-warning text-dark': booking.booking_status === 'Pending',
+      'bg-primary': booking.booking_status === 'Confirmed',
+      'bg-info': booking.booking_status === 'In Progress',
+      'bg-success': booking.booking_status === 'Completed',
+      'bg-danger': booking.booking_status === 'Cancelled'
+    }">
+                                {{ booking.booking_status }}
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr *ngIf="!loading && bookings.length === 0">
+                        <td colspan="6" class="text-center p-3">
+                            No bookings found
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>

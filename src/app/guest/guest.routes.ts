@@ -7,7 +7,8 @@ import { HowItWorksComponent } from './pages/how-it-works/how-it-works.component
 import { ServicesComponent } from './pages/services/services.component';
 import { RegistrationComponent } from './pages/registration/registration.component';
 import { LoginComponent } from './pages/login/login.component';
-
+import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
+import { ResetPasswordComponent } from './pages/reset-password/reset-password.component';
 export const guestRoutes: Routes = [
   {
     path: '',
@@ -19,7 +20,9 @@ export const guestRoutes: Routes = [
       { path: 'how-it-works', component: HowItWorksComponent },
       { path: 'services', component: ServicesComponent },
       { path: 'registration', component: RegistrationComponent },
-      { path: 'login', component: LoginComponent}
+      { path: 'login', component: LoginComponent },
+      { path: 'forgot-password', component: ForgotPasswordComponent },
+      { path: 'reset-password', component: ResetPasswordComponent }
     ]
   }
 ];

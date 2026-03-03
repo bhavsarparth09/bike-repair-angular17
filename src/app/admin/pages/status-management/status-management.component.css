@@ -1,0 +1,12 @@
+table {
+    font-size: 14px;
+}
+
+.badge {
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+select {
+    cursor: pointer;
+}

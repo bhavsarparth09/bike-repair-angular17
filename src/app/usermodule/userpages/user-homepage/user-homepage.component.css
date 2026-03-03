@@ -1,0 +1,142 @@
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.6),
+            rgba(0, 0, 0, 0.6)),
+        url("https://images.unsplash.com/photo-1519681393784-d120267933ba");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero h1 {
+    letter-spacing: 1px;
+}
+
+.hero .btn-warning {
+    box-shadow: 0 8px 20px rgba(255, 193, 7, 0.4);
+}
+
+/* =========================
+   HOW IT WORKS
+========================= */
+.how-it-works {
+    background-color: #f8f9fa;
+}
+
+.step-card {
+    border: none;
+    border-radius: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.step-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.step-number {
+    display: inline-block;
+    width: 45px;
+    height: 45px;
+    line-height: 45px;
+    border-radius: 50%;
+    background: #ffc107;
+    color: #000;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* =========================
+   SERVICE / QUICK ACTION CARDS
+========================= */
+.services {
+    background-color: #ffffff;
+}
+
+.service-card {
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    background: #ffffff;
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+.service-card h5 {
+    font-weight: 600;
+}
+
+/* =========================
+   TRACKING SECTION
+========================= */
+.tracking .card {
+    border-radius: 15px;
+}
+
+.tracking .badge {
+    padding: 10px 14px;
+    border-radius: 20px;
+}
+
+.tracking .btn {
+    border-radius: 20px;
+}
+
+/* =========================
+   WHY CHOOSE US
+========================= */
+.why-us {
+    background: linear-gradient(135deg, #ffc107, #ff9800);
+    color: #000;
+}
+
+.why-us ul li {
+    font-weight: 500;
+}
+
+/* =========================
+   CTA SECTION
+========================= */
+.cta {
+    background-color: #212529;
+    color: #fff;
+}
+
+.cta .btn-warning {
+    box-shadow: 0 8px 20px rgba(255, 193, 7, 0.5);
+}
+
+/* =========================
+   BUTTONS (GLOBAL TWEAKS)
+========================= */
+.btn {
+    border-radius: 30px;
+    padding: 10px 25px;
+}
+
+.btn-outline-light:hover {
+    color: #000;
+}
+
+/* =========================
+   RESPONSIVE FIXES
+========================= */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .tracking .badge {
+        font-size: 0.8rem;
+    }
+}

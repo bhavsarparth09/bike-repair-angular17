@@ -1,0 +1,15 @@
+.stat-card {
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.stat-card h6 {
+    color: #888;
+    margin-bottom: 10px;
+}
+
+.stat-card h2 {
+    font-weight: bold;
+}

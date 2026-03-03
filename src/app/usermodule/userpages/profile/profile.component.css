@@ -1,0 +1,12 @@
+.avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: #ffc107;
+    color: white;
+    font-size: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}

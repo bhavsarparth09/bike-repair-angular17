@@ -1,0 +1,101 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
+import { ToastService } from '../../../guest/pages/services/toast.service';
+import { RouterModule } from '@angular/router';
+
+@Component({
+  selector: 'app-booking',
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterModule],
+  templateUrl: './user-booking.component.html',
+  styleUrl: './user-booking.component.css'
+})
+export class UserBookingComponent {
+
+  minDate!: string;
+
+  ngOnInit() {
+    const today = new Date();
+    this.minDate = today.toISOString().split('T')[0];
+  }
+  bikeCompany = '';
+  bikeModel = '';
+  bikeType = '';
+  bikeTypes = ['Bike', 'Moped'];
+  bikeNumPlate = '';
+  bikeService = '';
+  date = '';
+  remarks = '';
+  pickupDrop = 'no';
+
+  services = [
+    { id: 1, name: 'General Service' },
+    { id: 2, name: 'All-Over Service' }
+  ];
+  pickupOptions = [
+    { label: 'Yes', value: 'yes' },
+    { label: 'No', value: 'no' }
+  ];
+
+  constructor(private http: HttpClient,
+    private toast: ToastService
+  ) { }
+
+  // 🔥 THIS is where http.post() goes
+  bookService() {
+    const selectedDate = new Date(this.date);
+    const today = new Date();
+
+    // Remove time part
+    today.setHours(0, 0, 0, 0);
+
+    if (selectedDate < today) {
+      this.toast.error('You cannot select a past date');
+      return;
+    }
+    const bookingData = {
+      bikeCompany: this.bikeCompany,
+      bikeModel: this.bikeModel,
+      bikeType: this.bikeType,
+      bikeNumPlate: this.bikeNumPlate,
+      bikeService: this.bikeService,
+      date: this.date,
+      remarks: this.remarks,
+      pickupDrop: this.pickupDrop
+    };
+
+    console.log('Sending booking:', bookingData);
+
+    this.http.post(
+      'http://localhost:5000/api/bookings',
+      bookingData,
+      {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`
+        }
+      }
+    ).subscribe({
+      next: (res) => {
+        console.log('Booking success:', res);
+        this.toast.success('Booking successful');
+        this.resetForm();
+      },
+      error: (err) => {
+        console.error('Booking error:', err);
+        this.toast.error(err.error?.message || 'Booking failed');
+      }
+    });
+  }
+  resetForm() {
+    this.bikeCompany = '';
+    this.bikeModel = '';
+    this.bikeType = '';
+    this.bikeNumPlate = '';
+    this.bikeService = '';
+    this.date = '';
+    this.pickupDrop = '';
+    this.remarks = '';
+  }
+}

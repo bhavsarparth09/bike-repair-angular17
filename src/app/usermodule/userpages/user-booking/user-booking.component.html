@@ -1,0 +1,84 @@
+<section class="booking-section d-flex align-items-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-7">
+
+                <div class="booking-card p-4 p-md-5 rounded shadow-lg">
+                    <h3 class="text-center mb-1">Book Your Service</h3>
+                    <p class="text-center text-muted mb-4">Fill the details to continue</p>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <input type="text" class="form-control" placeholder="Bike Company"
+                                [(ngModel)]="bikeCompany" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <input type="text" class="form-control" placeholder="Bike Model" [(ngModel)]="bikeModel" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <select class="form-select" [(ngModel)]="bikeType">
+                                <option value="">Bike Type</option>
+                                <option *ngFor="let type of bikeTypes" [value]="type">
+                                    {{ type }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <input type="text" class="form-control" placeholder="GJ01AB1234"
+                                [(ngModel)]="bikeNumPlate" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <select class="form-select" [(ngModel)]="bikeService">
+                                <option value="">Select Service</option>
+                                <option *ngFor="let service of services" [value]="service.id">
+                                    {{ service.name }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Service Date</label>
+                            <input type="date" class="form-control" [(ngModel)]="date" [min]="minDate" />
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Pickup & Drop</label>
+                            <div class="d-flex gap-4">
+                                <div class="form-check" *ngFor="let option of pickupOptions">
+                                    <input class="form-check-input" type="radio" name="pickupDrop"
+                                        [value]="option.value" [(ngModel)]="pickupDrop">
+                                    <label class="form-check-label">
+                                        {{ option.label }}
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12" *ngIf="pickupDrop === 'yes'">
+                            <input class="form-control" placeholder="Pickup Address">
+                        </div>
+
+                        <div class="col-12">
+                            <textarea class="form-control" placeholder="Remarks" rows="3"
+                                [(ngModel)]="remarks"></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <button class="btn btn-warning w-100 py-2" (click)="bookService()">
+                                Book Service
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

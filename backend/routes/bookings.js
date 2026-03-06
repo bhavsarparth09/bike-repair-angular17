@@ -1,0 +1,1 @@
+router.put('/assign-mechanic/:id', assignMechanic);

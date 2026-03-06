@@ -5,8 +5,8 @@ import { AdminContactComponent } from "./pages/admin-contact/admin-contact.compo
 import { BookingDetailsComponent } from "./pages/booking-details/booking-details.component";
 import { UserDetailsComponent } from "./pages/user-details/user-details.component";
 import { StatusManagementComponent } from "./pages/status-management/status-management.component";
-// import other admin pages as you create them
-
+import { MechanicRegisterComponent } from "./pages/mechanic-register/mechanic-register.component";// import other admin pages as you create them
+import { MechanicDetailsComponent } from "./pages/mechanic-details/mechanic-details.component";
 export const adminRoutes: Routes = [
     {
         path: '',
@@ -20,7 +20,9 @@ export const adminRoutes: Routes = [
             { path: 'contacts', component: AdminContactComponent },
             { path: 'bookingdetails', component: BookingDetailsComponent },
             { path: 'userdetails', component: UserDetailsComponent },
-            { path: 'status', component: StatusManagementComponent }
+            { path: 'status', component: StatusManagementComponent },
+            { path: 'mechanic-register', component: MechanicRegisterComponent},
+            { path: 'mechanic-details', component: MechanicDetailsComponent}
 
             // example future routes (optional)
             // { path: 'users', component: AdminUsersComponent },

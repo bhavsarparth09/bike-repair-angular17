@@ -1,0 +1,58 @@
+<div class="container-fluid">
+
+  <h2 class="mb-4">Mechanic Management</h2>
+
+  <div class="card shadow-sm">
+
+    <div class="card-body p-0">
+
+      <table class="table table-hover mb-0">
+
+        <thead class="table-dark">
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Experience</th>
+            <th>Address</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let mechanic of mechanics">
+
+            <td>{{ mechanic.name }}</td>
+            <td>{{ mechanic.email }}</td>
+            <td>{{ mechanic.phone }}</td>
+            <td>{{ mechanic.experience }} Years</td>
+            <td>{{ mechanic.address }}</td>
+
+            <td>
+
+              <button
+                class="btn btn-danger btn-sm"
+                (click)="deleteMechanic(mechanic._id)">
+                Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="mechanics.length === 0">
+            <td colspan="6" class="text-center p-3">
+              No mechanics found
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

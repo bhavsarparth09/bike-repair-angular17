@@ -69,8 +69,14 @@ const bookingSchema = new mongoose.Schema(
       type: String,
       enum: ['Pending', 'Paid', 'Failed'],
       default: 'Pending'
-    }
+    },
+    assigned_mechanic: {
+  type: mongoose.Schema.Types.ObjectId,
+  ref: 'Mechanic',
+  default: null
+},
   },
+  
   {
     timestamps: true // 👈 createdAt & updatedAt automatically
   }

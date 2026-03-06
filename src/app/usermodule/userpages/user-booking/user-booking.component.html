@@ -33,19 +33,17 @@
                         </div>
 
                         <div class="col-md-6">
-                            <select class="form-select" [(ngModel)]="bikeService">
-                                <option value="">Select Service</option>
-                                <option *ngFor="let service of services" [value]="service.id">
-                                    {{ service.name }}
-                                </option>
-                            </select>
+                            <label class="form-label">Selected Service</label>
+                            <input type="text" class="form-control bg-light" [value]="bikeService" readonly>
                         </div>
-
+                        <div class="col-md-6">
+                            <label class="form-label">Service Price</label>
+                            <input type="text" class="form-control bg-light" [value]="'₹' + servicePrice" readonly>
+                        </div>
                         <div class="col-md-6">
                             <label class="form-label">Service Date</label>
                             <input type="date" class="form-control" [(ngModel)]="date" [min]="minDate" />
                         </div>
-
                         <div class="col-12">
                             <label class="form-label">Pickup & Drop</label>
                             <div class="d-flex gap-4">

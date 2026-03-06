@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { ToastService } from '../../../guest/pages/services/toast.service';
-import { RouterModule } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-booking',
@@ -15,10 +15,33 @@ import { RouterModule } from '@angular/router';
 export class UserBookingComponent {
 
   minDate!: string;
-
+  servicePrice = 0;
   ngOnInit() {
+
     const today = new Date();
     this.minDate = today.toISOString().split('T')[0];
+
+    this.route.queryParams.subscribe(params => {
+
+      if (params['service']) {
+        this.bikeService = params['service'];
+
+        if (this.bikeService === 'All-Over Service') {
+          this.servicePrice = 999;
+        }
+
+        if (this.bikeService === 'General Service') {
+          this.servicePrice = 499;
+        }
+
+        if (this.bikeService === 'Customize Service') {
+          this.servicePrice = Number(params['price']) || 0;
+        }
+
+      }
+
+    });
+
   }
   bikeCompany = '';
   bikeModel = '';
@@ -39,8 +62,10 @@ export class UserBookingComponent {
     { label: 'No', value: 'no' }
   ];
 
-  constructor(private http: HttpClient,
-    private toast: ToastService
+  constructor(
+    private http: HttpClient,
+    private toast: ToastService,
+    private route: ActivatedRoute
   ) { }
 
   // 🔥 THIS is where http.post() goes
@@ -61,6 +86,7 @@ export class UserBookingComponent {
       bikeType: this.bikeType,
       bikeNumPlate: this.bikeNumPlate,
       bikeService: this.bikeService,
+      price: this.servicePrice,
       date: this.date,
       remarks: this.remarks,
       pickupDrop: this.pickupDrop
@@ -93,7 +119,6 @@ export class UserBookingComponent {
     this.bikeModel = '';
     this.bikeType = '';
     this.bikeNumPlate = '';
-    this.bikeService = '';
     this.date = '';
     this.pickupDrop = '';
     this.remarks = '';

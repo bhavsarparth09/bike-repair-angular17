@@ -4,6 +4,8 @@ import { UserHomepageComponent } from './userpages/user-homepage/user-homepage.c
 import { ProfileComponent } from './userpages/profile/profile.component';
 import { UserBookingComponent } from './userpages/user-booking/user-booking.component';
 import { UserHistoryComponent } from './userpages/user-history/user-history.component';
+import { ServiceSelectionComponent } from './userpages/service-selection/service-selection.component';
+import { CustomizeSelectionComponent } from './userpages/customize-selection/customize-selection.component';
 import { authGuard } from '../guards/auth.guard';
 export const userRoutes: Routes = [
     {
@@ -15,6 +17,8 @@ export const userRoutes: Routes = [
             { path: 'bookings', component: UserBookingComponent },
             { path: 'profile', component: ProfileComponent },
             { path: 'history', component: UserHistoryComponent },
+            { path: 'services', component: ServiceSelectionComponent },
+            { path: 'customservice', component: CustomizeSelectionComponent }
         ]
     }
 ];

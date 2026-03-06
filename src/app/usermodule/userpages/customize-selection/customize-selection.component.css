@@ -1,0 +1,131 @@
+/* Background */
+
+.custom-bg {
+    background: linear-gradient(135deg,
+            #fff3cd 0%,
+            #ffe69c 50%,
+            #fff8e1 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+/* Container */
+
+.customize-container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(6px);
+    border-radius: 16px;
+}
+
+/* Title */
+
+.title {
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* Service list */
+
+.service-box {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.service-item {
+    display: grid;
+    grid-template-columns: 60px 1fr 120px;
+    align-items: center;
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.service-item:last-child {
+    border-bottom: none;
+}
+
+.service-item label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.service-name {
+    font-size: 15px;
+}
+
+.service-price {
+    text-align: right;
+    font-weight: 600;
+    color: #28a745;
+}
+
+/* Total */
+
+.total-box {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.total-price {
+    font-size: 32px;
+    font-weight: bold;
+    color: #ff9800;
+}
+
+/* Button */
+
+.book-btn {
+    width: 100%;
+    margin-top: 20px;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    background: #ff9800;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.book-btn:hover {
+    background: #e68900;
+}
+
+.action-buttons {
+    margin-top: 15px;
+    text-align: right;
+}
+
+.clear-btn {
+    border: none;
+    padding: 8px 16px;
+    background: #dc3545;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.clear-btn:hover {
+    background: #b52a37;
+}
+
+.checkbox-col {
+    display: flex;
+    justify-content: center;
+}
+
+.checkbox-col input {
+    transform: scale(1.3);
+}

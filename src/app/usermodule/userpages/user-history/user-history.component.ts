@@ -26,7 +26,7 @@ export class UserHistoryComponent implements OnInit {
     2: 'On Road Service',
     3: 'All-Over Service'
   };
-
+  minDate!: string;
   constructor(
     private http: HttpClient,
     private toast: ToastService
@@ -34,6 +34,8 @@ export class UserHistoryComponent implements OnInit {
 
   ngOnInit() {
     this.fetchBookings();
+    const today = new Date();
+    this.minDate = today.toISOString().split('T')[0];
   }
 
   fetchBookings() {
@@ -55,6 +57,17 @@ export class UserHistoryComponent implements OnInit {
   }
 
   handleEdit(b: any) {
+
+
+    if (b.booking_status === 'Completed') {
+      this.toast.error('Completed bookings cannot be edited');
+      return;
+    }
+
+    this.editingBookingId = b._id;
+    this.editData = { ...b };
+
+
     this.editingBookingId = b._id;
 
     this.editData = { ...b };

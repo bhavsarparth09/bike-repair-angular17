@@ -1,78 +1,117 @@
-<div class="container">
-    <h2 class="mt-4 mb-3">Booking History</h2>
+<section class="booking-section d-flex ">
 
-    <table class="table text-center">
-        <thead class="table-dark">
-            <tr>
-                <th>Bike Name</th>
-                <th>Model</th>
-                <th>Service</th>
-                <th>Date & Time</th>
-                <th>Status</th>
-                <th>Action</th>
-            </tr>
-        </thead>
+    <div class="container">
 
-        <tbody>
-            <tr *ngFor="let b of bookings">
-                <td>{{ b.bike_brand }}</td>
-                <td>{{ b.bike_model }}</td>
-                <td>{{ serviceMap[b.service_type_id] || b.service_type }}</td>
-                <td>
-                    {{ b.createdAt | date:'dd/MM/yyyy, HH:mm' }}
-                </td>
-                <td>{{ b.booking_status }}</td>
-                <td>
-                    <button class="btn btn-info me-2" (click)="handleEdit(b)">
-                        <fa-icon [icon]="faEdit"></fa-icon>
-                    </button>
-                    <button class="btn btn-danger" (click)="handleDelete(b._id)">
-                        <fa-icon [icon]="faTrash"></fa-icon>
-                    </button>
-                </td>
-            </tr>
+        <h2 class="history-title">Booking History</h2>
 
-            <tr *ngIf="bookings.length === 0">
-                <td colspan="6" class="text-center">No booking history found.</td>
-            </tr>
-        </tbody>
-    </table>
+        <div class="table-card">
 
-    <!-- EDIT MODAL -->
-    <div *ngIf="editingBookingId" class="modal d-block" style="background: rgba(0,0,0,0.5)">
-        <div class="modal-dialog">
-            <div class="modal-content p-3">
-                <h5>Edit Booking</h5>
+            <table class="table history-table text-center">
 
-                <input class="form-control mb-2" [(ngModel)]="editData.bike_brand" />
+                <thead>
+                    <tr>
+                        <th>Bike</th>
+                        <th>Service</th>
+                        <th>Price</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
 
-                <input class="form-control mb-2" [(ngModel)]="editData.bike_model" />
+                <tbody>
 
-                <select class="form-control mb-2" [(ngModel)]="editData.service_type">
-                    <option [ngValue]="null" disabled>
-                        Select Service
-                    </option>
-                    <option [value]="1">General Service</option>
-                    <option [value]="2">On Road Service</option>
-                    <option [value]="3">All-Over Service</option>
-                </select>
+                    <tr *ngFor="let b of bookings">
 
-                <p>
-                    <strong>Date:</strong>
-                    {{ editData.createdAt | date:'dd/MM/yyyy, HH:mm' }}
-                </p>
+                        <td>
+                            <div class="bike-info">
+                                <strong>{{ b.bike_brand }}</strong>
+                                <span>{{ b.bike_model }}</span>
+                            </div>
+                        </td>
 
-                <input type="datetime-local" class="form-control mb-2" [(ngModel)]="editData.time_slot" />
+                        <td>
+                            {{ serviceMap[b.service_type_id] || b.service_type }}
+                        </td>
 
-                <div class="d-flex justify-content-end gap-2">
-                    <button class="btn btn-secondary" (click)="editingBookingId = null">
-                        Cancel
-                    </button>
-                    <button class="btn btn-success" (click)="saveEdit()">
-                        Save
-                    </button>
-                </div>
-            </div>
+                        <td class="price">
+                            ₹{{ b.service_price }}
+                        </td>
+
+                        <td>
+                            {{ b.createdAt | date:'dd MMM yyyy, HH:mm' }}
+                        </td>
+
+                        <td>
+                            <span class="status" [ngClass]="{
+'pending': b.booking_status=='Pending',
+'confirmed': b.booking_status=='Confirmed',
+'completed': b.booking_status=='Completed'
+}">
+                                {{ b.booking_status }}
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <button class="action-btn edit" (click)="handleEdit(b)"
+                                [disabled]="b.booking_status === 'Completed'">
+                                <fa-icon [icon]="faEdit"></fa-icon>
+                            </button>
+
+                            <button class="action-btn delete" (click)="handleDelete(b._id)">
+                                <fa-icon [icon]="faTrash"></fa-icon>
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <tr *ngIf="bookings.length === 0">
+                        <td colspan="6" class="no-data">
+                            No booking history found
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+
         </div>
     </div>
-</div>
+
+
+    <!-- EDIT MODAL -->
+
+    <div *ngIf="editingBookingId" class="custom-modal">
+
+        <div class="modal-card">
+
+            <h4>Edit Booking</h4>
+
+            <input class="form-control" placeholder="Bike Brand" [(ngModel)]="editData.bike_brand" />
+
+            <input class="form-control" placeholder="Bike Model" [(ngModel)]="editData.bike_model" />
+
+            <p class="booking-date">
+                <strong>Booked On:</strong>
+                {{ editData.createdAt | date:'dd MMM yyyy, HH:mm' }}
+            </p>
+
+            <input type="date" class="form-control" [(ngModel)]="editData.time_slot" [min]="minDate" />
+
+            <div class="modal-buttons">
+
+                <button class="btn cancel" (click)="editingBookingId=null">
+                    Cancel
+                </button>
+
+                <button class="btn save" (click)="saveEdit()">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>

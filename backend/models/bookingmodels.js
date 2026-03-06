@@ -32,16 +32,27 @@ const bookingSchema = new mongoose.Schema(
       uppercase: true,
       trim: true
     },
-
     service_type: {
       type: String,
       required: true,
       enum: [
         'General Service',
-        'All-Over Service'
+        'All-Over Service',
+        'Customize Service'
       ]
     },
 
+    service_price: {
+      type: Number,
+      required: true
+    },
+
+    custom_services: [
+      {
+        name: String,
+        price: Number
+      }
+    ],
     problem_desc: {
       type: String,
       trim: true

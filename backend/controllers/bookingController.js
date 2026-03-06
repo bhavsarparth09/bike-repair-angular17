@@ -13,7 +13,9 @@ exports.createBooking = async (req, res) => {
             bikeService,
             remarks,
             date,
-            pickupDrop
+            pickupDrop,
+            price,
+            customServices
         } = req.body;
 
         const booking = new Booking({
@@ -24,10 +26,9 @@ exports.createBooking = async (req, res) => {
             bike_model: bikeModel,
             bike_number: bikeNumPlate,
 
-            service_type:
-                bikeService === '1'
-                    ? 'General Service'
-                    : 'All-Over Service',
+            service_type: bikeService,
+            service_price: price || 0,
+            custom_services: customServices || [],
 
             problem_desc: remarks,
             time_slot: date,
@@ -64,6 +65,7 @@ exports.editBooking = async (req, res) => {
             bike_brand,
             bike_model,
             service_type,
+            service_price,
             time_slot
         } = req.body;
 
@@ -81,6 +83,7 @@ exports.editBooking = async (req, res) => {
                 bike_brand,
                 bike_model,
                 service_type: serviceValue,
+                service_price,
                 time_slot
             },
             { new: true }
@@ -130,7 +133,7 @@ exports.getRecentBookings = async (req, res) => {
         const bookings = await Booking.find()
             .sort({ createdAt: -1 })   // latest first
             .limit(5)                  // only 5 records
-            .select('bike_brand bike_model bike_number service_type booking_status createdAt')
+            .select('bike_brand bike_model bike_number service_type service_price booking_status createdAt')
             .populate('user_id', 'name email'); // optional
 
         res.json(bookings);

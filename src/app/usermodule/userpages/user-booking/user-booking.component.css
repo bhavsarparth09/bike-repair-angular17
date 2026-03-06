@@ -1,53 +1,42 @@
-/* Same dark gradient as login */
+/* Section background - same theme as services */
+
 .booking-section {
     min-height: 100vh;
-    background: linear-gradient(135deg, #0b0b0b, #1f1f1f);
+    background: linear-gradient(135deg,
+            #fff3cd 0%,
+            #ffe69c 50%,
+            #fff8e1 100%);
+    padding: 40px 20px;
 }
 
 /* Booking card */
+
 .booking-card {
-    background: #ffffff;
-}
-
-.booking-card h3 {
-    font-weight: 700;
-    color: #0b0b0b;
-}
-
-.booking-card .form-control,
-.booking-card .form-select {
-    border-radius: 10px;
-}
-
-.booking-card button {
-    border-radius: 25px;
-    font-weight: 600;
-}
-
-/* Section background */
-.booking-section {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #f8f9fa, #fff3cd);
-}
-
-/* Card styling */
-.booking-card {
-    background: #ffffff;
-    border-radius: 14px;
+    background: white;
+    border-radius: 16px;
     border: none;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.booking-card:hover {
+    transform: translateY(-3px);
 }
 
 /* Headings */
+
 .booking-card h3 {
-    font-weight: 600;
+    font-weight: 700;
     color: #212529;
 }
 
 .booking-card p {
     font-size: 14px;
+    color: #6c757d;
 }
 
-/* Inputs & selects */
+/* Inputs */
+
 .form-control,
 .form-select {
     height: 48px;
@@ -55,29 +44,34 @@
     border: 1px solid #dee2e6;
     padding: 10px 14px;
     font-size: 14px;
-    transition: all 0.2s ease;
+    transition: all 0.25s ease;
 }
+
+/* Focus style */
 
 .form-control:focus,
 .form-select:focus {
     border-color: #ffc107;
-    box-shadow: 0 0 0 0.15rem rgba(255, 193, 7, 0.25);
+    box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
 }
 
 /* Textarea */
+
 textarea.form-control {
     height: auto;
     resize: none;
 }
 
 /* Labels */
+
 .form-label {
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     color: #495057;
 }
 
 /* Radio buttons */
+
 .form-check-input {
     cursor: pointer;
 }
@@ -87,20 +81,34 @@ textarea.form-control {
     cursor: pointer;
 }
 
+/* Selected service field */
+
+input[readonly] {
+    background: #fff8e1;
+    font-weight: 500;
+}
+
 /* Button */
+
 .btn-warning {
-    border-radius: 10px;
+    border-radius: 12px;
     font-weight: 600;
     font-size: 15px;
+    padding: 12px;
+    transition: all 0.25s ease;
 }
 
 .btn-warning:hover {
     background-color: #ffca2c;
+    transform: translateY(-1px);
 }
 
-/* Mobile spacing */
+/* Mobile improvements */
+
 @media (max-width: 576px) {
+
     .booking-card {
         padding: 24px !important;
     }
+
 }

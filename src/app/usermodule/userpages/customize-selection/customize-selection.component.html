@@ -1,0 +1,51 @@
+<div class="custom-bg">
+
+    <div class="container customize-container">
+
+        <h2 class="text-center title">Customize Your Service</h2>
+        <p class="text-center subtitle">
+            Select the services you want. Total price will update automatically.
+        </p>
+
+        <div class="service-box">
+
+            <div *ngFor="let service of services" class="service-item">
+
+                <div class="checkbox-col">
+                    <input type="checkbox" [(ngModel)]="service.selected" (change)="updateTotal()">
+                </div>
+
+                <div class="service-name">
+                    {{service.name}}
+                </div>
+
+                <div class="service-price">
+                    ₹{{service.price}}
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="action-buttons">
+
+            <button class="clear-btn" (click)="clearSelections()">
+                Cancel All Selection
+            </button>
+
+        </div>
+
+        <div class="total-box">
+
+            <h3>Total Price</h3>
+            <div class="total-price">₹{{totalPrice}}</div>
+
+        </div>
+
+        <button class="book-btn" (click)="bookCustomService()">
+            Book Customized Service
+        </button>
+
+    </div>
+
+</div>

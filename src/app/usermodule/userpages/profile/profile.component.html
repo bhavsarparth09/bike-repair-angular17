@@ -1,75 +1,109 @@
-<div class="container" *ngIf="!loading && userData">
-    <div class="row min-vh-100 align-items-stretch">
+<div class="profile-wrapper" *ngIf="!loading && userData">
 
-        <!-- LEFT CARD -->
-        <div class="col-md-4 p-3">
-            <div class="card text-center h-100 shadow-lg">
-                <div class="card-body d-flex flex-column justify-content-center align-items-center gap-4">
+    <div class="container">
+        <div class="row justify-content-center">
 
-                    <!-- Avatar -->
-                    <div class="avatar" *ngIf="userData?.fname && userData?.lname">
-                        {{ userData.fname.charAt(0) }}{{ userData.lname.charAt(0) }}
+            <!-- LEFT PROFILE CARD -->
+            <div class="col-lg-4 col-md-5 mb-4">
+
+                <div class="profile-card shadow">
+
+                    <div class="profile-header"></div>
+
+                    <div class="profile-body text-center">
+
+                        <!-- Avatar -->
+                        <div class="avatar" *ngIf="userData?.fname && userData?.lname">
+                            {{ userData.fname.charAt(0) }}{{ userData.lname.charAt(0) }}
+                        </div>
+
+                        <h4 class="mt-3">
+                            {{userData.fname}} {{userData.lname}}
+                        </h4>
+
+                        <p class="text-muted">
+                            {{userData.email}}
+                        </p>
+
                     </div>
 
-                    <h5>
-                        {{ userData.fname }}
-                        {{ userData.lname }}
-                    </h5>
-
                 </div>
+
             </div>
-        </div>
 
-        <!-- RIGHT CARD -->
-        <div class="col-md-8 p-3">
-            <div class="card h-100 shadow-lg">
-                <div class="card-body d-flex flex-column justify-content-center">
 
-                    <!-- Fields -->
-                    <div class="row mb-2" *ngFor="let field of [
-            { key: 'fname', label: 'First Name' },
-            { key: 'lname', label: 'Last Name' },
-            { key: 'email', label: 'Email' },
-            { key: 'mnumber', label: 'Contact Number' }
-          ]">
+            <!-- RIGHT DETAILS CARD -->
+            <div class="col-lg-7 col-md-7">
 
-                        <div class="col-sm-3">
-                            <h6>{{ field.label }}</h6>
-                        </div>
-                        <div class="col-sm-9">
+                <div class="card shadow profile-details">
 
-                            <input *ngIf="isEditing" class="form-control" [(ngModel)]="formData[field.key]" />
+                    <div class="card-body">
 
-                            <div *ngIf="!isEditing" class="text-secondary">
-                                {{ userData[field.key] }}
+                        <h4 class="section-title mb-4">
+                            Profile Information
+                        </h4>
+
+                        <!-- Dynamic Fields -->
+                        <div class="profile-row" *ngFor="let field of [
+                { key: 'fname', label: 'First Name' },
+                { key: 'lname', label: 'Last Name' },
+                { key: 'email', label: 'Email' },
+                { key: 'mnumber', label: 'Mobile Number' }
+              ]">
+
+                            <label>{{field.label}}</label>
+
+                            <div class="value">
+
+                                <input *ngIf="isEditing" class="form-control" [(ngModel)]="formData[field.key]" />
+
+                                <span *ngIf="!isEditing">
+                                    {{userData[field.key]}}
+                                </span>
+
                             </div>
 
                         </div>
-                        <hr />
-                    </div>
 
-                    <!-- Buttons -->
-                    <div class="text-center mt-4">
-                        <ng-container *ngIf="isEditing; else editBtn">
-                            <button class="btn btn-success me-2" (click)="handleSave()">Save</button>
-                            <button class="btn btn-secondary" (click)="isEditing = false">Cancel</button>
-                        </ng-container>
 
-                        <ng-template #editBtn>
-                            <button class="btn" style="background:#ffc107;color:#fff;width:250px"
-                                (click)="isEditing = true">
-                                Edit
-                            </button>
-                        </ng-template>
+                        <!-- BUTTONS -->
+                        <div class="text-center mt-4">
+
+                            <ng-container *ngIf="isEditing; else editBtn">
+
+                                <button class="btn btn-success me-2 px-4" (click)="handleSave()">
+                                    Save
+                                </button>
+
+                                <button class="btn btn-outline-secondary px-4" (click)="isEditing=false">
+                                    Cancel
+                                </button>
+
+                            </ng-container>
+
+                            <ng-template #editBtn>
+
+                                <button class="btn edit-btn" (click)="isEditing=true">
+                                    Edit Profile
+                                </button>
+
+                            </ng-template>
+
+                        </div>
+
                     </div>
 
                 </div>
-            </div>
-        </div>
 
+            </div>
+
+        </div>
     </div>
+
 </div>
 
-<div class="text-center py-5" *ngIf="loading">
-    Loading...
+
+<!-- LOADING -->
+<div class="loading" *ngIf="loading">
+    Loading profile...
 </div>

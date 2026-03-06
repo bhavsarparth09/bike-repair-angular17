@@ -1,82 +1,194 @@
 <section class="booking-section d-flex align-items-center">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-12 col-md-8 col-lg-7">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-7">
 
-                <div class="booking-card p-4 p-md-5 rounded shadow-lg">
-                    <h3 class="text-center mb-1">Book Your Service</h3>
-                    <p class="text-center text-muted mb-4">Fill the details to continue</p>
+        <div class="booking-card p-4 p-md-5 rounded shadow-lg">
 
-                    <div class="row g-3">
+          <h3 class="text-center mb-1">Book Your Service</h3>
+          <p class="text-center text-muted mb-4">Fill the details to continue</p>
 
-                        <div class="col-md-6">
-                            <input type="text" class="form-control" placeholder="Bike Company"
-                                [(ngModel)]="bikeCompany" />
-                        </div>
+          <div class="row g-3">
 
-                        <div class="col-md-6">
-                            <input type="text" class="form-control" placeholder="Bike Model" [(ngModel)]="bikeModel" />
-                        </div>
+            <!-- Bike Company -->
+            <div class="col-md-6">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Bike Company"
+                [(ngModel)]="bikeCompany">
+            </div>
 
-                        <div class="col-md-6">
-                            <select class="form-select" [(ngModel)]="bikeType">
-                                <option value="">Bike Type</option>
-                                <option *ngFor="let type of bikeTypes" [value]="type">
-                                    {{ type }}
-                                </option>
-                            </select>
-                        </div>
+            <!-- Bike Model -->
+            <div class="col-md-6">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Bike Model"
+                [(ngModel)]="bikeModel">
+            </div>
 
-                        <div class="col-md-6">
-                            <input type="text" class="form-control" placeholder="GJ01AB1234"
-                                [(ngModel)]="bikeNumPlate" />
-                        </div>
+            <!-- Bike Type -->
+            <div class="col-md-6">
+              <select
+                class="form-select"
+                [(ngModel)]="bikeType">
 
-                        <div class="col-md-6">
-                            <label class="form-label">Selected Service</label>
-                            <input type="text" class="form-control bg-light" [value]="bikeService" readonly>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Service Price</label>
-                            <input type="text" class="form-control bg-light" [value]="'₹' + servicePrice" readonly>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Service Date</label>
-                            <input type="date" class="form-control" [(ngModel)]="date" [min]="minDate" />
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label">Pickup & Drop</label>
-                            <div class="d-flex gap-4">
-                                <div class="form-check" *ngFor="let option of pickupOptions">
-                                    <input class="form-check-input" type="radio" name="pickupDrop"
-                                        [value]="option.value" [(ngModel)]="pickupDrop">
-                                    <label class="form-check-label">
-                                        {{ option.label }}
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
+                <option value="">Bike Type</option>
 
-                        <div class="col-12" *ngIf="pickupDrop === 'yes'">
-                            <input class="form-control" placeholder="Pickup Address">
-                        </div>
+                <option
+                  *ngFor="let type of bikeTypes"
+                  [value]="type">
 
-                        <div class="col-12">
-                            <textarea class="form-control" placeholder="Remarks" rows="3"
-                                [(ngModel)]="remarks"></textarea>
-                        </div>
+                  {{type}}
 
-                        <div class="col-12">
-                            <button class="btn btn-warning w-100 py-2" (click)="bookService()">
-                                Book Service
-                            </button>
-                        </div>
+                </option>
 
-                    </div>
+              </select>
+            </div>
+
+            <!-- Number Plate -->
+            <div class="col-md-6">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="GJ01AB1234"
+                [(ngModel)]="bikeNumPlate">
+            </div>
+
+            <!-- Selected Service -->
+            <div class="col-md-6">
+              <label class="form-label">Selected Service</label>
+              <input
+                type="text"
+                class="form-control bg-light"
+                [value]="bikeService"
+                readonly>
+            </div>
+
+            <!-- Service Price -->
+            <div class="col-md-6">
+              <label class="form-label">Service Price</label>
+              <input
+                type="text"
+                class="form-control bg-light"
+                [value]="'₹' + servicePrice"
+                readonly>
+            </div>
+
+            <!-- Service Date -->
+            <div class="col-md-6">
+              <label class="form-label">Service Date</label>
+              <input
+                type="date"
+                class="form-control"
+                [(ngModel)]="date"
+                [min]="minDate">
+            </div>
+
+            <!-- Pickup Drop -->
+            <div class="col-12">
+
+              <label class="form-label">Pickup & Drop</label>
+
+              <div class="d-flex gap-4">
+
+                <div
+                  class="form-check"
+                  *ngFor="let option of pickupOptions">
+
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="pickupDrop"
+                    [value]="option.value"
+                    [(ngModel)]="pickupDrop"
+                    (change)="calculateBill()">
+
+                  <label class="form-check-label">
+                    {{option.label}}
+                  </label>
 
                 </div>
 
+              </div>
+
             </div>
+
+            <!-- Pickup Address -->
+            <div class="col-12" *ngIf="pickupDrop === 'yes'">
+
+              <input
+                class="form-control"
+                placeholder="Pickup Address">
+
+            </div>
+
+            <!-- Remarks -->
+            <div class="col-12">
+
+              <textarea
+                class="form-control"
+                rows="3"
+                placeholder="Remarks"
+                [(ngModel)]="remarks">
+
+              </textarea>
+
+            </div>
+
+            <!-- BILL SUMMARY -->
+            <div class="col-12">
+
+              <div class="border rounded p-3 bg-light">
+
+                <h5 class="mb-3">Bill Summary</h5>
+
+                <div class="d-flex justify-content-between">
+
+                  <span>Service Charge</span>
+                  <span>₹{{selectedServicePrice}}</span>
+
+                </div>
+
+                <div class="d-flex justify-content-between">
+
+                  <span>Pickup Charge</span>
+                  <span>{{pickupDrop === 'yes' ? '₹100' : '₹0'}}</span>
+
+                </div>
+
+                <hr>
+
+                <div class="d-flex justify-content-between fw-bold">
+
+                  <span>Total</span>
+                  <span>₹{{totalBill}}</span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- Button -->
+            <div class="col-12">
+
+              <button
+                class="btn btn-warning w-100 py-2"
+                (click)="bookService()">
+
+                Book Service (₹{{totalBill}})
+
+              </button>
+
+            </div>
+
+          </div>
+
         </div>
+
+      </div>
     </div>
+  </div>
 </section>

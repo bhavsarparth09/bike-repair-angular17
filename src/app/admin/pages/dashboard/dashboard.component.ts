@@ -14,6 +14,7 @@ export class DashboardComponent implements OnInit {
 
   totalUsers = 0;
   totalBookings = 0;
+  totalMechanics = 0;
   totalRevenue = 0;
   recentBookings: any[] = [];
 

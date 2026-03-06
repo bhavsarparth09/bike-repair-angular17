@@ -192,3 +192,31 @@ exports.updateBookingStatus = async (req, res) => {
         res.status(500).json({ message: error.message });
     }
 };
+exports.assignMechanic = async (req, res) => {
+
+  try {
+
+    const { mechanicId } = req.body;
+
+    const booking = await Booking.findByIdAndUpdate(
+      req.params.id,
+      { assigned_mechanic: mechanicId },
+      { new: true }
+    );
+
+    if (!booking) {
+      return res.status(404).json({
+        message: "Booking not found"
+      });
+    }
+
+    res.json({
+      message: "Mechanic assigned successfully",
+      booking
+    });
+
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+
+};

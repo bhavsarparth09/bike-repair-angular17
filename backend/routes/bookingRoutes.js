@@ -16,4 +16,5 @@ router.get('/all', authMiddleware, bookingController.getAllBookings);
 router.put('/edit/:id', authMiddleware, bookingController.editBooking);
 router.delete('/delete/:id', authMiddleware, bookingController.deleteBooking);
 router.put('/status/:id', authMiddleware, bookingController.updateBookingStatus);
+router.put('/assign-mechanic/:id', authMiddleware, bookingController.assignMechanic);
 module.exports = router;

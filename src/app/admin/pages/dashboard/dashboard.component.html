@@ -1,86 +1,139 @@
-<div class="container-fluid">
+<div class="dashboard-container container-fluid p-4">
 
-    <h2 class="mb-4">Admin Dashboard</h2>
+  <!-- PAGE TITLE -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="dashboard-title">Admin Dashboard</h2>
+  </div>
 
-    <!-- ================= STATS CARDS ================= -->
-    <div class="row mb-4">
+  <!-- STATISTICS -->
+  <div class="row g-4 mb-4">
 
-        <div class="col-md-4">
-            <div class="card stat-card shadow-sm">
-                <h6>Total Users</h6>
-                <h2>{{ totalUsers }}</h2>
-            </div>
+    <!-- USERS -->
+    <div class="col-lg-3 col-md-6">
+      <div class="card stat-card users">
+        <div class="stat-content">
+          <div>
+            <p class="stat-label">Total Users</p>
+            <h2>{{ totalUsers }}</h2>
+          </div>
+          <i class="bi bi-people stat-icon"></i>
         </div>
-        
+      </div>
+    </div>
 
-        <div class="col-md-4">
-            <div class="card stat-card shadow-sm">
-                <h6>Total Bookings</h6>
-                <h2>{{ totalBookings }}</h2>
-            </div>
+    <!-- BOOKINGS -->
+    <div class="col-lg-3 col-md-6">
+      <div class="card stat-card bookings">
+        <div class="stat-content">
+          <div>
+            <p class="stat-label">Total Bookings</p>
+            <h2>{{ totalBookings }}</h2>
+          </div>
+          <i class="bi bi-calendar-check stat-icon"></i>
         </div>
+      </div>
+    </div>
 
-        <div class="col-md-4">
-            <div class="card stat-card shadow-sm">
-                <h6>Total Revenue</h6>
-                <h2>₹ {{ totalRevenue }}</h2>
-            </div>
+    <!-- MECHANICS -->
+    <div class="col-lg-3 col-md-6">
+      <div class="card stat-card mechanics">
+        <div class="stat-content">
+          <div>
+            <p class="stat-label">Total Mechanics</p>
+            <h2>{{ totalMechanics }}</h2>
+          </div>
+          <i class="bi bi-person-badge stat-icon"></i>
         </div>
+      </div>
+    </div>
+
+    <!-- REVENUE -->
+    <div class="col-lg-3 col-md-6">
+      <div class="card stat-card revenue">
+        <div class="stat-content">
+          <div>
+            <p class="stat-label">Total Revenue</p>
+            <h2>₹ {{ totalRevenue }}</h2>
+          </div>
+          <i class="bi bi-currency-rupee stat-icon"></i>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- NOTIFICATIONS -->
+  <div class="card notification-card shadow-sm">
+
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">
+        <i class="bi bi-bell-fill text-warning me-2"></i>
+        Recent Notifications
+      </h5>
+
+      <span class="badge bg-primary">
+        {{ notifications.length }}
+      </span>
+    </div>
+
+    <div class="card-body p-0">
+
+      <ul class="list-group list-group-flush">
+
+        <li *ngFor="let note of notifications"
+            class="list-group-item notification-item">
+
+          <div class="d-flex align-items-start">
+
+            <!-- ICON -->
+            <div class="notification-icon me-3">
+              <i class="bi bi-person-circle"></i>
+            </div>
+
+            <!-- MESSAGE -->
+            <div class="flex-grow-1">
+
+              <div class="fw-bold">
+                {{ note.user_id?.fname }} {{ note.user_id?.lname }}
+                <span class="text-muted small">
+                  ({{ note.user_id?.email }})
+                </span>
+              </div>
+
+              <div class="notification-message">
+                {{ note.message }}
+              </div>
+
+              <small class="text-muted">
+                <i class="bi bi-clock me-1"></i>
+                {{ note.createdAt | date:'dd MMM yyyy, HH:mm' }}
+              </small>
+
+            </div>
+
+            <!-- TYPE -->
+            <span class="badge bg-info notification-type">
+              {{ note.type || 'Update' }}
+            </span>
+
+          </div>
+
+        </li>
+
+        <!-- EMPTY -->
+        <li *ngIf="notifications.length === 0"
+            class="list-group-item text-center text-muted p-4">
+
+          <i class="bi bi-bell-slash fs-3 d-block mb-2"></i>
+          No notifications available
+
+        </li>
+
+      </ul>
 
     </div>
 
-    <!-- ================= RECENT BOOKINGS ================= -->
-    <div class="card shadow-sm">
-        <div class="card-header bg-dark text-white">
-            Recent Bookings
-        </div>
-
-        <div class="card-body p-0">
-            <table class="table table-striped mb-0">
-                <thead>
-                    <tr>
-                        <th>Bike Brand</th>
-                        <th>Bike Model</th>
-                        <th>Bike Number</th>
-                        <th>Service Type</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr *ngFor="let booking of recentBookings">
-                        <td>{{ booking.bike_brand }}</td>
-                        <td>{{ booking.bike_model }}</td>
-                        <td>{{ booking.bike_number }}</td>
-                        <td>{{ booking.service_type }}</td>
-                        <td>
-                            <span class="badge bg-success" *ngIf="booking.booking_status === 'Completed'">
-                                Completed
-                            </span>
-
-                            <span class="badge bg-warning text-dark" *ngIf="booking.booking_status === 'Pending'">
-                                Pending
-                            </span>
-
-                            <span class="badge bg-info" *ngIf="booking.booking_status === 'In Progress'">
-                                In Progress
-                            </span>
-
-                            <span class="badge bg-danger" *ngIf="booking.booking_status === 'Cancelled'">
-                                Cancelled
-                            </span>
-                        </td>
-                    </tr>
-
-                    <tr *ngIf="recentBookings.length === 0">
-                        <td colspan="5" class="text-center p-3">
-                            No recent bookings
-                        </td>
-                    </tr>
-                </tbody>
-
-            </table>
-        </div>
-    </div>
+  </div>
 
 </div>

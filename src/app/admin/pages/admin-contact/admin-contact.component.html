@@ -1,42 +1,106 @@
-<div class="container-fluid">
-    <h2 class="mb-4">User Messages</h2>
+<div class="contact-page container-fluid p-4">
 
-    <div class="card shadow-sm">
-        <div class="card-body p-0">
-
-            <table class="table table-bordered table-striped mb-0">
-                <thead class="table-dark">
-                    <tr>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>Message</th>
-                        <th>Date</th>
-                        <!-- <th width="120">Action</th> -->
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr *ngFor="let contact of contacts">
-                        <td>{{contact.name}}</td>
-                        <td>{{contact.email}}</td>
-                        <td>{{contact.message}}</td>
-                        <td>{{contact.createdAt | date:'medium'}}</td>
-                        <!--<td>
-                            <button class="btn btn-danger btn-sm" (click)="deleteMessage(contact._id)">
-                                Delete
-                            </button> 
-                        </td>-->
-                    </tr>
-
-                    <tr *ngIf="contacts.length === 0">
-                        <td colspan="5" class="text-center p-3">
-                            No messages found
-                        </td>
-                    </tr>
-                </tbody>
-
-            </table>
-
-        </div>
+  <!-- PAGE HEADER -->
+  <div class="page-header d-flex justify-content-between align-items-center mb-4">
+    
+    <div>
+      <h2 class="page-title">User Messages</h2>
+      <p class="text-muted mb-0">
+        View messages sent by users through the contact form
+      </p>
     </div>
+
+    <div class="message-count badge bg-primary fs-6">
+      {{contacts.length}} Messages
+    </div>
+
+  </div>
+
+
+  <!-- MESSAGE CARD -->
+  <div class="messages-card card shadow-lg border-0">
+
+    <!-- CARD HEADER -->
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+
+      <h5 class="mb-0">Contact Messages</h5>
+
+      <!-- SEARCH -->
+      <input
+        type="text"
+        class="form-control search-box"
+        placeholder="Search messages..."
+        style="max-width:250px"
+      />
+
+    </div>
+
+
+    <!-- TABLE -->
+    <div class="table-responsive">
+
+      <table class="table table-hover align-middle mb-0">
+
+        <thead class="table-dark">
+          <tr>
+            <th width="180">Name</th>
+            <th width="220">Email</th>
+            <th>Message</th>
+            <th width="200">Date</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <!-- MESSAGE ROW -->
+          <tr *ngFor="let contact of contacts">
+
+            <td class="fw-semibold">
+              {{contact.name}}
+            </td>
+
+            <td class="text-primary">
+              {{contact.email}}
+            </td>
+
+            <td class="message-text">
+              {{contact.message}}
+            </td>
+
+            <td class="text-muted">
+              {{contact.createdAt | date:'medium'}}
+            </td>
+
+          </tr>
+
+
+          <!-- EMPTY STATE -->
+          <tr *ngIf="contacts.length === 0">
+
+            <td colspan="4" class="text-center p-5 text-muted">
+
+              <div class="empty-state">
+
+                <i class="bi bi-envelope-open fs-1 mb-3"></i>
+
+                <h5>No Messages Found</h5>
+
+                <p class="mb-0">
+                  User messages will appear here when someone contacts you.
+                </p>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
 </div>

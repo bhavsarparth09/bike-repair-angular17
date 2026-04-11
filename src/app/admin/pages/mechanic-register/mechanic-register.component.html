@@ -1,105 +1,154 @@
-<div class="container py-5">
+<div class="mechanic-page container-fluid p-4">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header mb-4">
+    <h2 class="page-title">Mechanic Registration</h2>
+    <p class="text-muted">
+      Add a new mechanic to the BikeCare service network
+    </p>
+  </div>
+
 
   <div class="row justify-content-center">
+
     <div class="col-lg-8">
 
-      <div class="card shadow-lg border-0">
+      <div class="card mechanic-card shadow-lg border-0">
 
-        <div class="card-header bg-dark text-white text-center">
-          <h3 class="mb-0">Mechanic Registration</h3>
+        <!-- CARD HEADER -->
+        <div class="card-header bg-white">
+          <h5 class="mb-0">
+            <i class="bi bi-person-plus me-2"></i>
+            Register Mechanic
+          </h5>
         </div>
 
-        <div class="card-body p-4">
+        <div class="card-body">
 
-          <form #mechanicForm="ngForm" (ngSubmit)="registerMechanic(mechanicForm)">
+          <form #mechanicForm="ngForm"
+                (ngSubmit)="registerMechanic(mechanicForm)">
 
-            <div class="row">
+            <div class="row g-4">
 
-              <!-- Full Name -->
-              <div class="col-md-6 mb-3">
+              <!-- NAME -->
+              <div class="col-md-6">
                 <label class="form-label">Full Name</label>
 
-                <input
-                  type="text"
-                  class="form-control"
-                  name="name"
-                  [(ngModel)]="mechanic.name"
-                  #name="ngModel"
-                  required
-                  minlength="3"
-                  placeholder="Enter full name">
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-person"></i>
+                  </span>
 
-                <small class="text-danger" *ngIf="mechanicForm.submitted && name.invalid">
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="name"
+                    [(ngModel)]="mechanic.name"
+                    #name="ngModel"
+                    required
+                    minlength="3"
+                    placeholder="Enter full name">
+                </div>
+
+                <small class="text-danger"
+                       *ngIf="mechanicForm.submitted && name.invalid">
                   Name must be at least 3 characters
                 </small>
+
               </div>
 
 
-              <!-- Email -->
-              <div class="col-md-6 mb-3">
+              <!-- EMAIL -->
+              <div class="col-md-6">
+
                 <label class="form-label">Email</label>
 
-                <input
-                  type="email"
-                  class="form-control"
-                  name="email"
-                  [(ngModel)]="mechanic.email"
-                  #email="ngModel"
-                  required
-                  email
-                  placeholder="Enter email">
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-envelope"></i>
+                  </span>
 
-                <small class="text-danger" *ngIf="mechanicForm.submitted && email.invalid">
-                  Enter valid email address
+                  <input
+                    type="email"
+                    class="form-control"
+                    name="email"
+                    [(ngModel)]="mechanic.email"
+                    #email="ngModel"
+                    required
+                    email
+                    placeholder="Enter email">
+                </div>
+
+                <small class="text-danger"
+                       *ngIf="mechanicForm.submitted && email.invalid">
+                  Enter valid email
                 </small>
+
               </div>
 
 
-              <!-- Phone -->
-              <div class="col-md-6 mb-3">
+              <!-- PHONE -->
+              <div class="col-md-6">
+
                 <label class="form-label">Phone Number</label>
 
-                <input
-                  type="text"
-                  class="form-control"
-                  name="phone"
-                  [(ngModel)]="mechanic.phone"
-                  #phone="ngModel"
-                  required
-                  pattern="^[0-9]{10}$"
-                  placeholder="Enter 10 digit number">
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-telephone"></i>
+                  </span>
 
-                <small class="text-danger" *ngIf="mechanicForm.submitted && phone.invalid">
-                  Phone number must be 10 digits
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="phone"
+                    [(ngModel)]="mechanic.phone"
+                    #phone="ngModel"
+                    required
+                    pattern="^[0-9]{10}$"
+                    placeholder="Enter phone number">
+                </div>
+
+                <small class="text-danger"
+                       *ngIf="mechanicForm.submitted && phone.invalid">
+                  Phone must be 10 digits
                 </small>
+
               </div>
 
 
-              <!-- Experience -->
-              <div class="col-md-6 mb-3">
+              <!-- EXPERIENCE -->
+              <div class="col-md-6">
+
                 <label class="form-label">Experience (Years)</label>
 
-                <input
-                  type="number"
-                  class="form-control"
-                  name="experience"
-                  [(ngModel)]="mechanic.experience"
-                  #experience="ngModel"
-                  required
-                  min="0"
-                  max="40"
-                  placeholder="Enter experience">
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-tools"></i>
+                  </span>
 
-                <small class="text-danger" *ngIf="mechanicForm.submitted && experience.invalid">
+                  <input
+                    type="number"
+                    class="form-control"
+                    name="experience"
+                    [(ngModel)]="mechanic.experience"
+                    #experience="ngModel"
+                    required
+                    min="0"
+                    max="40"
+                    placeholder="Years of experience">
+                </div>
+
+                <small class="text-danger"
+                       *ngIf="mechanicForm.submitted && experience.invalid">
                   Enter valid experience
                 </small>
+
               </div>
 
 
-              
+              <!-- ADDRESS -->
+              <div class="col-12">
 
-              <!-- Address -->
-              <div class="col-12 mb-3">
                 <label class="form-label">Address</label>
 
                 <textarea
@@ -111,14 +160,17 @@
                   required
                   placeholder="Enter address"></textarea>
 
-                <small class="text-danger" *ngIf="mechanicForm.submitted && address.invalid">
+                <small class="text-danger"
+                       *ngIf="mechanicForm.submitted && address.invalid">
                   Address required
                 </small>
+
               </div>
 
 
-              <!-- Password -->
-              <div class="col-md-6 mb-3">
+              <!-- PASSWORD -->
+              <div class="col-md-6">
+
                 <label class="form-label">Password</label>
 
                 <input
@@ -131,14 +183,17 @@
                   minlength="6"
                   placeholder="Enter password">
 
-                <small class="text-danger" *ngIf="mechanicForm.submitted && password.invalid">
-                  Password must be at least 6 characters
+                <small class="text-danger"
+                       *ngIf="mechanicForm.submitted && password.invalid">
+                  Minimum 6 characters
                 </small>
+
               </div>
 
 
-              <!-- Confirm Password -->
-              <div class="col-md-6 mb-3">
+              <!-- CONFIRM PASSWORD -->
+              <div class="col-md-6">
+
                 <label class="form-label">Confirm Password</label>
 
                 <input
@@ -150,18 +205,33 @@
                   required
                   placeholder="Confirm password">
 
-                <small class="text-danger" *ngIf="mechanicForm.submitted && confirmPassword.invalid">
+                <small class="text-danger"
+                       *ngIf="mechanicForm.submitted && confirmPassword.invalid">
                   Confirm password required
                 </small>
+
               </div>
 
             </div>
 
-            <!-- Register Button -->
-            <div class="text-center mt-3">
 
-              <button class="btn btn-dark px-5" type="submit">
+            <!-- BUTTONS -->
+            <div class="form-actions mt-4 d-flex justify-content-end gap-2">
+
+              <button
+                type="reset"
+                class="btn btn-outline-secondary">
+
+                Reset
+
+              </button>
+
+              <button
+                type="submit"
+                class="btn btn-primary">
+
                 Register Mechanic
+
               </button>
 
             </div>
@@ -173,6 +243,7 @@
       </div>
 
     </div>
+
   </div>
 
 </div>

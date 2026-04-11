@@ -1,0 +1,66 @@
+.page-section{
+padding:40px 0;
+background:#f5f6f8;
+min-height:100vh;
+}
+
+.page-title{
+font-weight:600;
+}
+
+.page-card{
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.05);
+}
+
+.action-btn-top{
+border:none;
+background:#212529;
+color:white;
+padding:8px 18px;
+border-radius:6px;
+cursor:pointer;
+font-size:14px;
+}
+
+.action-btn-top:hover{
+background:black;
+}
+
+.notification-card{
+display:flex;
+gap:15px;
+padding:12px 0;
+border-bottom:1px solid #eee;
+}
+
+.notification-card:last-child{
+border-bottom:none;
+}
+
+.icon{
+font-size:20px;
+}
+
+.message{
+margin:0;
+font-weight:500;
+}
+
+.time{
+font-size:12px;
+color:#777;
+}
+
+.no-data{
+text-align:center;
+padding:30px;
+color:#888;
+}
+
+.loading{
+text-align:center;
+padding:20px;
+}

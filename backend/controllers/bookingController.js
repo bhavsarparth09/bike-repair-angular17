@@ -1,5 +1,6 @@
 const Booking = require('../models/bookingmodels');
-
+const Notification = require("../models/notification");
+const User = require("../models/users");
 const generateBookingId = () => {
     return 'BK' + Date.now();
 };
@@ -48,17 +49,27 @@ exports.createBooking = async (req, res) => {
 };
 
 exports.getUserBookings = async (req, res) => {
-    try {
-        const bookings = await Booking.find({ user_id: req.user.id })
-            .sort({ createdAt: -1 });
 
-        res.json(bookings);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
+  try {
+
+    console.log("Logged user:", req.user);
+
+    const bookings = await Booking.find({
+      user_id: req.user.id
+    })
+    .populate('assigned_mechanic', 'name')
+    .sort({ createdAt: -1 });
+
+    res.json(bookings);
+
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+
 };
 exports.editBooking = async (req, res) => {
     try {
+
         const { id } = req.params;
 
         const {
@@ -69,16 +80,17 @@ exports.editBooking = async (req, res) => {
             time_slot
         } = req.body;
 
-        // Convert service number → string
         let serviceValue;
+
         if (service_type == 1) {
             serviceValue = 'General Service';
-        } else if (service_type == 2) {
+        } 
+        else if (service_type == 2) {
             serviceValue = 'All-Over Service';
         }
 
         const booking = await Booking.findOneAndUpdate(
-            { _id: id, user_id: req.user.id }, // 🔐 security check
+            { _id: id, user_id: req.user.id },
             {
                 bike_brand,
                 bike_model,
@@ -93,7 +105,20 @@ exports.editBooking = async (req, res) => {
             return res.status(404).json({
                 message: 'Booking not found or unauthorized'
             });
+            
         }
+
+     // 🔔 CREATE NOTIFICATION WITH USER NAME
+
+const user = await User.findById(booking.user_id);
+
+const notification = new Notification({
+    user_id: booking.user_id,
+    booking_id: booking._id,
+    message: `${user.fname} ${user.lname} updated booking for ${booking.bike_brand} ${booking.bike_model}`
+});
+
+await notification.save();
 
         res.json({
             message: 'Booking updated successfully',
@@ -118,6 +143,17 @@ exports.deleteBooking = async (req, res) => {
                 message: 'Booking not found or unauthorized'
             });
         }
+        // 🔔 CREATE NOTIFICATION
+
+const user = await User.findById(booking.user_id);
+
+const notification = new Notification({
+    user_id: booking.user_id,
+    booking_id: booking._id,
+    message: `${user.fname} ${user.lname} deleted booking for ${booking.bike_brand} ${booking.bike_model}`
+});
+
+await notification.save();
 
         res.json({
             message: 'Booking deleted successfully'
@@ -141,20 +177,23 @@ exports.getRecentBookings = async (req, res) => {
         res.status(500).json({ message: error.message });
     }
 };
-// ADMIN – Get all bookings with user info
+// ADMIN – Get all bookings with user & mechanic info
 exports.getAllBookings = async (req, res) => {
-    try {
-        const bookings = await Booking.find()
-            .sort({ createdAt: -1 })
-            .populate('user_id', 'fname lname')
-            .select(
-                'bike_brand bike_model bike_number service_type problem_desc booking_status createdAt'
-            );
+  try {
 
-        res.json(bookings);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
+    const bookings = await Booking.find()
+      .sort({ createdAt: -1 })
+      .populate('user_id', 'fname lname')
+      .populate('assigned_mechanic', 'name')   // 👈 mechanic name
+      .select(
+        'bike_brand bike_model bike_number service_type problem_desc booking_status assigned_mechanic createdAt'
+      );
+
+    res.json(bookings);
+
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 };
 // ADMIN – update booking status
 exports.updateBookingStatus = async (req, res) => {
@@ -182,6 +221,17 @@ exports.updateBookingStatus = async (req, res) => {
         if (!booking) {
             return res.status(404).json({ message: 'Booking not found' });
         }
+        // 🔔 CREATE NOTIFICATION
+
+        const user = await User.findById(booking.user_id);
+
+        const notification = new Notification({
+            user_id: booking.user_id,
+            booking_id: booking._id,
+            message: `${user.fname} ${user.lname}, your booking for ${booking.bike_brand} ${booking.bike_model} is now ${status}`
+        });
+
+        await notification.save();
 
         res.json({
             message: 'Status updated successfully',
@@ -191,6 +241,7 @@ exports.updateBookingStatus = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
+
 };
 exports.assignMechanic = async (req, res) => {
 
@@ -209,6 +260,18 @@ exports.assignMechanic = async (req, res) => {
         message: "Booking not found"
       });
     }
+
+    // 🔔 CREATE NOTIFICATION
+
+    const user = await User.findById(booking.user_id);
+
+    const notification = new Notification({
+        user_id: booking.user_id,
+        booking_id: booking._id,
+        message: `${user.fname} ${user.lname}, mechanic has been assigned for your ${booking.bike_brand} ${booking.bike_model} service`
+    });
+
+    await notification.save();
 
     res.json({
       message: "Mechanic assigned successfully",

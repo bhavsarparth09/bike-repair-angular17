@@ -7,6 +7,8 @@ import { UserHistoryComponent } from './userpages/user-history/user-history.comp
 import { ServiceSelectionComponent } from './userpages/service-selection/service-selection.component';
 import { CustomizeSelectionComponent } from './userpages/customize-selection/customize-selection.component';
 import { authGuard } from '../guards/auth.guard';
+import { UserbookingDetailComponent } from './userpages/userbooking-details/userbooking-details.component';
+import { NotificationsComponent } from './userpages/notification/notification.component';
 export const userRoutes: Routes = [
     {
         path: 'user',
@@ -18,7 +20,9 @@ export const userRoutes: Routes = [
             { path: 'profile', component: ProfileComponent },
             { path: 'history', component: UserHistoryComponent },
             { path: 'services', component: ServiceSelectionComponent },
-            { path: 'customservice', component: CustomizeSelectionComponent }
+            { path: 'customservice', component: CustomizeSelectionComponent },
+            {path: 'userbooking-details',component: UserbookingDetailComponent},
+            {path:'notification',component:NotificationsComponent}
         ]
     }
 ];

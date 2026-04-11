@@ -1,142 +1,156 @@
-/* Page */
+/* =========================
+   REGISTER PAGE ROOT
+========================= */
+:host {
+    display: block;
+    overflow-x: hidden;
+}
+
+/* =========================
+   REGISTER PAGE BACKGROUND
+========================= */
 .register-page {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #141e30, #243b55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: "Segoe UI", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(rgba(0,0,0,0.6),
+                rgba(0,0,0,0.6)),
+                url("https://images.unsplash.com/photo-1519681393784-d120267933ba");
+
+    background-size: cover;
+    background-position: center;
+    padding: 40px 15px;
 }
 
-/* Box */
+/* =========================
+   REGISTER CARD
+========================= */
 .register-box {
-  background: #fff;
-  width: 520px;
-  padding: 28px 32px;
-  border-radius: 14px;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
-  animation: popIn 0.5s ease;
+    width: 100%;
+    max-width: 650px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
 }
 
-/* Animation */
-@keyframes popIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Heading */
+/* =========================
+   HEADER
+========================= */
 .register-box h2 {
-  text-align: center;
-  margin-bottom: 5px;
-  font-weight: 700;
-  color: #222;
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 5px;
 }
 
 .subtitle {
-  text-align: center;
-  font-size: 13px;
-  color: #666;
-  margin-bottom: 20px;
+    text-align: center;
+    color: #6c757d;
+    margin-bottom: 30px;
 }
 
-/* Layout */
+/* =========================
+   FORM LAYOUT
+========================= */
 .row {
-  display: flex;
-  gap: 12px;
+    display: flex;
+    gap: 20px;
 }
 
 .form-group {
-  flex: 1;
-  margin-bottom: 12px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
 }
 
 .form-group label {
-  font-size: 13px;
-  font-weight: 600;
-  color: #444;
-  margin-bottom: 4px;
-  display: block;
+    font-weight: 500;
+    margin-bottom: 6px;
 }
 
-/* Inputs */
-.form-group input {
-  width: 100%;
-  padding: 9px 11px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  font-size: 13px;
-  transition: 0.25s;
+/* =========================
+   INPUT FIELDS
+========================= */
+.form-group input,
+.form-group select {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    transition: all 0.3s ease;
 }
 
-.form-group input:focus {
-  border-color: #ffb703;
-  box-shadow: 0 0 0 2px rgba(255, 183, 3, 0.25);
-  outline: none;
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #ffc107;
+    box-shadow: 0 0 6px rgba(255,193,7,0.4);
 }
 
-/* Validation */
-.form-group.invalid input {
-  border-color: #dc3545;
-  background: #fff5f5;
+/* =========================
+   VALIDATION ERROR
+========================= */
+.form-group.invalid input,
+.form-group.invalid select {
+    border-color: #dc3545;
 }
 
 .form-group small {
-  color: #dc3545;
-  font-size: 11px;
-  margin-top: 3px;
-  display: block;
+    color: #dc3545;
+    font-size: 0.8rem;
 }
 
-/* Button */
+/* =========================
+   BUTTON
+========================= */
 .btn-primary {
-  width: 100%;
-  padding: 11px;
-  margin-top: 8px;
-  background: linear-gradient(45deg, #ffb703, #ff9500);
-  border: none;
-  border-radius: 30px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.3s;
+    width: 100%;
+    border: none;
+    background: #ffc107;
+    color: #000;
+    font-weight: 600;
+    padding: 12px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
 }
 
 .btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    background: #ffb300;
+    box-shadow: 0 8px 20px rgba(255,193,7,0.4);
 }
 
-/* Footer */
+/* =========================
+   FOOTER TEXT
+========================= */
 .footer-text {
-  text-align: center;
-  margin-top: 14px;
-  font-size: 13px;
+    text-align: center;
+    margin-top: 20px;
+    color: #6c757d;
 }
 
 .footer-text a {
-  color: #0066ff;
-  font-weight: 600;
-  text-decoration: none;
+    color: #ffc107;
+    font-weight: 500;
+    text-decoration: none;
 }
 
 .footer-text a:hover {
-  text-decoration: underline;
+    text-decoration: underline;
 }
 
-/* Responsive */
-@media (max-width: 600px) {
-  .register-box {
-    width: 90%;
-  }
+/* =========================
+   RESPONSIVE FIX
+========================= */
+@media (max-width: 768px) {
 
-  .row {
-    flex-direction: column;
-  }
+    .row {
+        flex-direction: column;
+    }
+
+    .register-box {
+        padding: 30px 25px;
+    }
+
 }

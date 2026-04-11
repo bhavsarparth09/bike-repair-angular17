@@ -1,0 +1,135 @@
+/* =========================
+   PAGE LAYOUT
+========================= */
+.mechanic-management{
+  background:#f4f6f9;
+  min-height:100vh;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+/* =========================
+   PAGE HEADER
+========================= */
+.page-title{
+  font-size:28px;
+  font-weight:600;
+  color:#1f2937;
+}
+
+.page-header p{
+  font-size:14px;
+  color:#6b7280;
+}
+
+
+/* =========================
+   CARD DESIGN
+========================= */
+.mechanic-card{
+  border:none;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 4px 15px rgba(0,0,0,0.05);
+}
+
+.mechanic-card .card-header{
+  background:#ffffff;
+  border-bottom:1px solid #e5e7eb;
+  font-weight:600;
+  color:#374151;
+  padding:15px 20px;
+}
+
+
+/* =========================
+   TABLE DESIGN
+========================= */
+.table{
+  margin-bottom:0;
+}
+
+/* TABLE HEADER */
+.table thead{
+  background:#1f2937;
+}
+
+.table thead th{
+  color:#111111;
+  font-weight:600;
+  padding:12px;
+  border:none;
+}
+
+/* TABLE BODY */
+.table tbody td{
+  color:#374151;
+  font-size:14px;
+  padding:12px;
+  vertical-align:middle;
+}
+
+/* TABLE ROW HOVER */
+.table-hover tbody tr:hover{
+  background:#f1f5f9;
+}
+
+
+/* =========================
+   EXPERIENCE BADGE
+========================= */
+.exp-badge{
+  background:#3b82f6;
+  color:#ffffff;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:500;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+.btn-outline-danger{
+  border-radius:6px;
+  font-size:12px;
+  padding:4px 12px;
+  transition:all 0.3s ease;
+}
+
+.btn-outline-danger:hover{
+  background:#ef4444;
+  color:#ffffff;
+  border-color:#ef4444;
+}
+
+
+/* =========================
+   EMPTY STATE
+========================= */
+.text-center.text-muted{
+  color:#6b7280 !important;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width:768px){
+
+  .page-title{
+    font-size:22px;
+  }
+
+  th, td{
+    font-size:13px;
+    padding:10px;
+  }
+
+  .btn-outline-danger{
+    font-size:11px;
+    padding:3px 10px;
+  }
+
+}

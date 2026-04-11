@@ -1,5 +1,6 @@
+//import mongoose
 const mongoose = require('mongoose');
-
+//User schema
 const userSchema = new mongoose.Schema({
   fname: {
     type: String,
@@ -10,6 +11,10 @@ const userSchema = new mongoose.Schema({
     required: true
   },
   mnumber: {
+    type: String,
+    required: true
+  },
+  gender: {
     type: String,
     required: true
   },
@@ -26,14 +31,13 @@ const userSchema = new mongoose.Schema({
     required: true
   },
 
-  // ✅ ROLE WITH ENUM
+  // ROLE WITH ENUM
   role: {
     type: String,
-    enum: ['user', 'admin'], // only these allowed
+    enum: ['user', 'admin'], 
     default: 'user'
   },
 
-  // OTP fields (for forgot password)
   otp: {
     type: String,
     default: null,
@@ -46,4 +50,4 @@ const userSchema = new mongoose.Schema({
 
 }, { timestamps: true });
 
-module.exports = mongoose.model('User', userSchema);
+module.exports = mongoose.models.User || mongoose.model("User", userSchema);

@@ -1,12 +1,57 @@
-table {
-    font-size: 14px;
+.page-title{
+    font-weight:700;
 }
 
-.badge {
-    padding: 6px 10px;
-    font-size: 12px;
+.booking-card{
+    border-radius:12px;
 }
 
-select {
-    cursor: pointer;
+.table td{
+    vertical-align:middle;
+}
+
+/* STATUS BADGES */
+
+.status-badge{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:13px;
+}
+
+.status-pending{
+    background:#facc15;
+    color:#000;
+}
+
+.status-confirmed{
+    background:#3b82f6;
+    color:#fff;
+}
+
+.status-progress{
+    background:#06b6d4;
+    color:#fff;
+}
+
+.status-completed{
+    background:#22c55e;
+    color:#fff;
+}
+
+.status-cancelled{
+    background:#ef4444;
+    color:#fff;
+}
+
+/* MECHANIC NAME */
+
+.mechanic-name{
+    font-weight:600;
+    color:#080808;
+}
+
+/* TABLE HOVER */
+
+.table-hover tbody tr:hover{
+    background:#f9fafb;
 }

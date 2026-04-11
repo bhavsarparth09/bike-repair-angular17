@@ -1,0 +1,52 @@
+<section class="page-section">
+
+<div class="container">
+
+    <div class="page-header d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="page-title">
+            Notifications
+        </h2>
+
+        <button routerLink="/user/history" class="action-btn-top">
+            ⬅ Back
+        </button>
+
+    </div>
+
+
+    <div class="page-card">
+
+        <div *ngIf="loading" class="loading">
+            Loading notifications...
+        </div>
+
+        <div *ngIf="!loading && notifications.length === 0" class="no-data">
+            No notifications yet
+        </div>
+
+        <div *ngFor="let n of notifications" class="notification-card">
+
+            <div class="icon">
+                🔔
+            </div>
+
+            <div class="content">
+
+                <p class="message">
+                    {{ n.message }}
+                </p>
+
+                <span class="time">
+                    {{ n.createdAt | date:'dd MMM yyyy, HH:mm' }}
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>

@@ -1,117 +1,166 @@
-<section class="booking-section d-flex ">
+<section class="booking-section d-flex">
 
-    <div class="container">
+<div class="container">
 
-        <h2 class="history-title">Booking History</h2>
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
 
-        <div class="table-card">
+        <h2 class="history-title mb-0">Booking Info</h2>
 
-            <table class="table history-table text-center">
+        <button routerLink="/user/notification" class="notification-btn">
+            🔔 Notifications
+        </button>
 
-                <thead>
-                    <tr>
-                        <th>Bike</th>
-                        <th>Service</th>
-                        <th>Price</th>
-                        <th>Date</th>
-                        <th>Status</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    <tr *ngFor="let b of bookings">
-
-                        <td>
-                            <div class="bike-info">
-                                <strong>{{ b.bike_brand }}</strong>
-                                <span>{{ b.bike_model }}</span>
-                            </div>
-                        </td>
-
-                        <td>
-                            {{ serviceMap[b.service_type_id] || b.service_type }}
-                        </td>
-
-                        <td class="price">
-                            ₹{{ b.service_price }}
-                        </td>
-
-                        <td>
-                            {{ b.createdAt | date:'dd MMM yyyy, HH:mm' }}
-                        </td>
-
-                        <td>
-                            <span class="status" [ngClass]="{
-'pending': b.booking_status=='Pending',
-'confirmed': b.booking_status=='Confirmed',
-'completed': b.booking_status=='Completed'
-}">
-                                {{ b.booking_status }}
-                            </span>
-                        </td>
-
-                        <td>
-
-                            <button class="action-btn edit" (click)="handleEdit(b)"
-                                [disabled]="b.booking_status === 'Completed'">
-                                <fa-icon [icon]="faEdit"></fa-icon>
-                            </button>
-
-                            <button class="action-btn delete" (click)="handleDelete(b._id)">
-                                <fa-icon [icon]="faTrash"></fa-icon>
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-                    <tr *ngIf="bookings.length === 0">
-                        <td colspan="6" class="no-data">
-                            No booking history found
-                        </td>
-                    </tr>
-
-                </tbody>
-            </table>
-
-        </div>
     </div>
 
+    <div class="table-card">
 
-    <!-- EDIT MODAL -->
+        <table class="table history-table text-center">
 
-    <div *ngIf="editingBookingId" class="custom-modal">
+            <thead>
+                <tr>
+                    <th>Bike</th>
+                    <th>Service</th>
+                    <th>Price</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
 
-        <div class="modal-card">
+            <tbody>
 
-            <h4>Edit Booking</h4>
+                <tr *ngFor="let b of bookings">
 
-            <input class="form-control" placeholder="Bike Brand" [(ngModel)]="editData.bike_brand" />
+                    <td>
+                        <div class="bike-info">
+                            <strong>{{ b.bike_brand }}</strong>
+                            <span>{{ b.bike_model }}</span>
+                        </div>
+                    </td>
 
-            <input class="form-control" placeholder="Bike Model" [(ngModel)]="editData.bike_model" />
+                    <td>
+                        {{ serviceMap[b.service_type_id] || b.service_type }}
+                    </td>
 
-            <p class="booking-date">
-                <strong>Booked On:</strong>
-                {{ editData.createdAt | date:'dd MMM yyyy, HH:mm' }}
-            </p>
+                    <td class="price">
+                        ₹{{ b.service_price }}
+                    </td>
 
-            <input type="date" class="form-control" [(ngModel)]="editData.time_slot" [min]="minDate" />
+                    <td>
+                        {{ b.createdAt | date:'dd MMM yyyy, HH:mm' }}
+                    </td>
 
-            <div class="modal-buttons">
+                    <td>
+                        <span class="status"
+                        [ngClass]="{
+                        'pending': b.booking_status=='Pending',
+                        'confirmed': b.booking_status=='Confirmed',
+                        'completed': b.booking_status=='Completed'
+                        }">
 
-                <button class="btn cancel" (click)="editingBookingId=null">
-                    Cancel
-                </button>
+                        {{ b.booking_status }}
 
-                <button class="btn save" (click)="saveEdit()">
-                    Save Changes
-                </button>
+                        </span>
+                    </td>
 
-            </div>
+                    <td>
 
-        </div>
+                        <button
+                        class="action-btn edit"
+                        (click)="handleEdit(b)"
+                        [disabled]="b.booking_status === 'Completed'">
+
+                        <fa-icon [icon]="faEdit"></fa-icon>
+
+                        </button>
+
+                        <button
+                        class="action-btn delete"
+                        (click)="handleDelete(b._id)">
+
+                        <fa-icon [icon]="faTrash"></fa-icon>
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                <tr *ngIf="bookings.length === 0">
+
+                    <td colspan="6" class="no-data">
+                        No booking history found
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
     </div>
+
+</div>
+
+
+<!-- EDIT MODAL -->
+
+<div *ngIf="editingBookingId" class="custom-modal">
+
+<div class="modal-card">
+
+<h4>Edit Booking</h4>
+
+<input
+class="form-control"
+placeholder="Bike Brand"
+[(ngModel)]="editData.bike_brand"
+/>
+
+<input
+class="form-control"
+placeholder="Bike Model"
+[(ngModel)]="editData.bike_model"
+/>
+
+<p class="booking-date">
+
+<strong>Booked On:</strong>
+
+{{ editData.createdAt | date:'dd MMM yyyy, HH:mm' }}
+
+</p>
+
+<input
+type="date"
+class="form-control"
+[(ngModel)]="editData.time_slot"
+[min]="minDate"
+/>
+
+<div class="modal-buttons">
+
+<button
+class="btn cancel"
+(click)="editingBookingId=null">
+
+Cancel
+
+</button>
+
+<button
+class="btn save"
+(click)="saveEdit()">
+
+Save Changes
+
+</button>
+
+</div>
+
+</div>
+
+</div>
 
 </section>

@@ -1,15 +1,83 @@
-.stat-card {
-    padding: 20px;
-    text-align: center;
-    border-radius: 10px;
-    background: #ffffff;
+.dashboard-title{
+    font-weight:700;
+    color:#1f2937;
 }
 
-.stat-card h6 {
-    color: #888;
-    margin-bottom: 10px;
+/* STAT CARDS */
+
+.stat-card{
+    border:none;
+    border-radius:12px;
+    padding:20px;
+    color:#fff;
+    transition:0.3s;
 }
 
-.stat-card h2 {
-    font-weight: bold;
+.stat-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+.stat-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.stat-label{
+    margin-bottom:4px;
+    font-size:14px;
+    opacity:0.9;
+}
+
+.stat-icon{
+    font-size:40px;
+    opacity:0.8;
+}
+
+/* CARD COLORS */
+
+.users{
+    background:linear-gradient(135deg,#3b82f6,#2563eb);
+}
+
+.bookings{
+    background:linear-gradient(135deg,#10b981,#059669);
+}
+
+.mechanics{
+    background:linear-gradient(135deg,#f59e0b,#d97706);
+}
+
+.revenue{
+    background:linear-gradient(135deg,#8b5cf6,#6d28d9);
+}
+
+
+/* NOTIFICATIONS */
+
+.notification-card{
+    border-radius:12px;
+}
+
+.notification-item{
+    transition:0.2s;
+}
+
+.notification-item:hover{
+    background:#f9fafb;
+}
+
+.notification-icon{
+    font-size:28px;
+    color:#3b82f6;
+}
+
+.notification-message{
+    font-size:14px;
+    margin-top:3px;
+}
+
+.notification-type{
+    height:fit-content;
 }

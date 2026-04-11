@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, RouterModule, Router } from '@angular/router';
 import { ToastService } from '../../../guest/pages/services/toast.service';
 
 @Component({
@@ -10,7 +10,7 @@ import { ToastService } from '../../../guest/pages/services/toast.service';
   standalone: true,
   imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './user-booking.component.html',
-  styleUrl: './user-booking.component.css'
+  styleUrls: ['./user-booking.component.css']
 })
 export class UserBookingComponent {
 
@@ -38,7 +38,8 @@ export class UserBookingComponent {
   constructor(
     private http: HttpClient,
     private toast: ToastService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private router: Router   // ✅ added
   ) {}
 
   ngOnInit() {
@@ -65,11 +66,9 @@ export class UserBookingComponent {
         }
 
         this.calculateBill();
-
       }
 
     });
-
   }
 
   calculateBill() {
@@ -83,15 +82,13 @@ export class UserBookingComponent {
     }
 
     this.totalBill = this.selectedServicePrice + pickupCharge;
-
   }
 
   bookService() {
 
     const selectedDate = new Date(this.date);
     const today = new Date();
-
-    today.setHours(0,0,0,0);
+    today.setHours(0, 0, 0, 0);
 
     if (selectedDate < today) {
       this.toast.error('You cannot select a past date');
@@ -99,7 +96,6 @@ export class UserBookingComponent {
     }
 
     const bookingData = {
-
       bikeCompany: this.bikeCompany,
       bikeModel: this.bikeModel,
       bikeType: this.bikeType,
@@ -110,15 +106,14 @@ export class UserBookingComponent {
       remarks: this.remarks,
       pickupDrop: this.pickupDrop,
       totalBill: this.totalBill
-
     };
 
     this.http.post(
       'http://localhost:5000/api/bookings',
       bookingData,
       {
-        headers:{
-          Authorization:`Bearer ${localStorage.getItem('token')}`
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`
         }
       }
     ).subscribe({
@@ -126,18 +121,20 @@ export class UserBookingComponent {
       next: () => {
 
         this.toast.success('Booking successful');
-        this.resetForm();
 
+        // ✅ Redirect to details page
+        this.router.navigate(['/userbooking-details'], {
+          state: { booking: bookingData }   // optional data pass
+        });
+
+        this.resetForm();
       },
 
       error: (err) => {
-
         this.toast.error(err.error?.message || 'Booking failed');
-
       }
 
     });
-
   }
 
   resetForm() {
@@ -152,7 +149,5 @@ export class UserBookingComponent {
 
     this.totalBill = 0;
     this.selectedServicePrice = 0;
-
   }
-
 }

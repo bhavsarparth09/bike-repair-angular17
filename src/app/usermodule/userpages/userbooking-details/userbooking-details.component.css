@@ -1,0 +1,243 @@
+/* =========================
+PAGE BACKGROUND
+========================= */
+
+.booking-section{
+    min-height:100vh;
+    padding:60px 20px;
+    background:#f4f6f9;
+}
+
+
+/* =========================
+TITLE
+========================= */
+
+.history-title{
+    font-weight:700;
+    margin-bottom:35px;
+    color:#1f2937;
+}
+
+
+/* =========================
+BOOKING GRID
+========================= */
+
+.booking-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+    gap:20px;
+
+}
+
+
+/* =========================
+BOOKING CARD
+========================= */
+
+.booking-card{
+
+    background:white;
+
+    border-radius:12px;
+
+    border:1px solid #e5e7eb;
+
+    box-shadow:0 6px 18px rgba(0,0,0,0.06);
+
+    transition:all .25s ease;
+
+    overflow:hidden;
+
+}
+
+.booking-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 14px 28px rgba(0,0,0,0.12);
+
+}
+
+
+/* =========================
+CARD HEADER
+========================= */
+
+.card-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:16px 20px;
+
+    border-bottom:1px solid #f1f1f1;
+
+    background:#fafafa;
+
+}
+
+
+/* bike info */
+
+.bike{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.bike span{
+
+    font-size:12px;
+
+    color:#6b7280;
+
+}
+
+
+/* =========================
+STATUS BADGE
+========================= */
+
+.status{
+
+    padding:6px 12px;
+
+    font-size:12px;
+
+    border-radius:20px;
+
+    font-weight:600;
+
+}
+
+
+/* pending */
+
+.status.pending{
+
+    background:#fef3c7;
+
+    color:#92400e;
+
+}
+
+/* confirmed */
+
+.status.confirmed{
+
+    background:#dbeafe;
+
+    color:#1e40af;
+
+}
+
+/* progress */
+
+.status.progress{
+
+    background:#e0e7ff;
+
+    color:#4338ca;
+
+}
+
+/* completed */
+
+.status.completed{
+
+    background:#d1fae5;
+
+    color:#065f46;
+
+}
+
+
+/* =========================
+CARD BODY
+========================= */
+
+.card-body{
+
+    padding:18px 20px;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:16px;
+
+}
+
+
+/* details */
+
+.detail label{
+
+    font-size:12px;
+
+    color:#6b7280;
+
+    display:block;
+
+}
+
+.detail p{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:#111827;
+
+}
+
+
+/* waiting mechanic */
+
+.waiting{
+
+    color:#f59e0b;
+
+    font-weight:500;
+
+}
+
+
+/* =========================
+NO DATA
+========================= */
+
+.no-data{
+
+    text-align:center;
+
+    margin-top:40px;
+
+    color:#6b7280;
+
+}
+
+
+/* =========================
+MOBILE
+========================= */
+
+@media(max-width:768px){
+
+.card-body{
+
+    grid-template-columns:1fr;
+
+}
+
+}

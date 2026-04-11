@@ -1,135 +1,149 @@
-/* Page */
+/* =========================
+   LOGIN PAGE ROOT
+========================= */
+:host {
+    display: block;
+    overflow-x: hidden;
+}
+
+/* =========================
+   LOGIN PAGE BACKGROUND
+========================= */
 .login-page {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #141e30, #243b55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: "Segoe UI", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 15px;
+
+    background: linear-gradient(rgba(0,0,0,0.6),
+                rgba(0,0,0,0.6)),
+                url("https://images.unsplash.com/photo-1519681393784-d120267933ba");
+
+    background-size: cover;
+    background-position: center;
 }
 
-/* Box */
+/* =========================
+   LOGIN CARD
+========================= */
 .login-box {
-  background: #ffffff;
-  width: 420px;
-  padding: 30px 34px;
-  border-radius: 14px;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
-  animation: popIn 0.5s ease;
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 40px 35px;
+    border-radius: 15px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
 }
 
-/* Animation */
-@keyframes popIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Heading */
+/* =========================
+   HEADER
+========================= */
 .login-box h2 {
-  text-align: center;
-  margin-bottom: 6px;
-  font-weight: 700;
-  color: #222;
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 5px;
 }
 
 .subtitle {
-  text-align: center;
-  font-size: 13px;
-  color: #666;
-  margin-bottom: 22px;
+    text-align: center;
+    color: #6c757d;
+    margin-bottom: 30px;
 }
 
-/* Form */
+/* =========================
+   FORM GROUP
+========================= */
 .form-group {
-  margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
 }
 
 .form-group label {
-  font-size: 13px;
-  font-weight: 600;
-  color: #444;
-  margin-bottom: 4px;
-  display: block;
+    font-weight: 500;
+    margin-bottom: 6px;
 }
 
+/* =========================
+   INPUT FIELDS
+========================= */
 .form-group input {
-  width: 100%;
-  padding: 10px 12px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  font-size: 14px;
-  transition: 0.25s;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    transition: all 0.3s ease;
 }
 
 .form-group input:focus {
-  border-color: #ffb703;
-  box-shadow: 0 0 0 2px rgba(255, 183, 3, 0.25);
-  outline: none;
+    outline: none;
+    border-color: #ffc107;
+    box-shadow: 0 0 6px rgba(255,193,7,0.4);
 }
 
-/* Button */
+/* =========================
+   BUTTON
+========================= */
 .btn-primary {
-  width: 100%;
-  padding: 11px;
-  margin-top: 10px;
-  background: linear-gradient(45deg, #ffb703, #ff9500);
-  border: none;
-  border-radius: 30px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.3s;
+    width: 100%;
+    border: none;
+    background: #ffc107;
+    color: #000;
+    font-weight: 600;
+    padding: 12px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
 }
 
 .btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    background: #ffb300;
+    box-shadow: 0 8px 20px rgba(255,193,7,0.4);
 }
 
-/* Links */
+/* =========================
+   LOGIN LINKS
+========================= */
 .login-links {
-  text-align: center;
-  margin-top: 12px;
+    text-align: right;
+    margin-top: 10px;
 }
 
 .login-links a {
-  font-size: 13px;
-  color: #0066ff;
-  font-weight: 600;
-  text-decoration: none;
+    color: #ffc107;
+    font-size: 0.9rem;
+    text-decoration: none;
 }
 
 .login-links a:hover {
-  text-decoration: underline;
+    text-decoration: underline;
 }
 
-/* Footer */
+/* =========================
+   FOOTER TEXT
+========================= */
 .footer-text {
-  text-align: center;
-  margin-top: 14px;
-  font-size: 13px;
+    text-align: center;
+    margin-top: 25px;
+    color: #6c757d;
 }
 
 .footer-text a {
-  color: #0066ff;
-  font-weight: 600;
-  text-decoration: none;
+    color: #ffc107;
+    font-weight: 500;
+    text-decoration: none;
 }
 
 .footer-text a:hover {
-  text-decoration: underline;
+    text-decoration: underline;
 }
 
-/* Responsive */
-@media (max-width: 600px) {
-  .login-box {
-    width: 90%;
-  }
+/* =========================
+   RESPONSIVE FIX
+========================= */
+@media (max-width: 768px) {
+
+    .login-box {
+        padding: 30px 25px;
+    }
+
 }

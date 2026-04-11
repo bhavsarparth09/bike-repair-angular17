@@ -1,96 +1,179 @@
-<div class="container-fluid">
+<div class="booking-management container-fluid p-4">
 
-    <h2 class="mb-4">Booking Status Management</h2>
+  <!-- PAGE HEADER -->
+  <div class="page-header d-flex justify-content-between align-items-center mb-4">
 
-    <div class="card shadow-sm">
-        <div class="card-body p-0">
-
-            <table class="table table-hover mb-0">
-                <thead class="table-dark">
-                    <tr>
-                        <th>Bike</th>
-                        <th>Bike Number</th>
-                        <th>Service</th>
-                        <th>Status</th>
-                        <th>Change Status</th>
-                        <th>Assign Mechanic</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    <tr *ngFor="let booking of bookings">
-
-                        <td>{{ booking.bike_brand }} {{ booking.bike_model }}</td>
-                        <td>{{ booking.bike_number }}</td>
-                        <td>{{ booking.service_type }}</td>
-
-                        <!-- STATUS BADGE -->
-                        <td>
-                            <span class="badge"
-                                [ngClass]="{
-                                'bg-warning text-dark': booking.booking_status === 'Pending',
-                                'bg-primary': booking.booking_status === 'Confirmed',
-                                'bg-info': booking.booking_status === 'In Progress',
-                                'bg-success': booking.booking_status === 'Completed',
-                                'bg-danger': booking.booking_status === 'Cancelled'
-                                }">
-
-                                {{ booking.booking_status }}
-
-                            </span>
-                        </td>
-
-                        <!-- STATUS SELECT -->
-                        <td>
-                              
-                            <select #statusSelect
-                                class="form-select form-select-sm"
-                                [value]="booking.booking_status"
-                                (change)="updateStatus(booking._id, statusSelect.value)">
-
-                                <option *ngFor="let status of statusList" [value]="status">
-                                    {{ status }}
-                                </option>
-                              
-
-                            </select>
-
-                        </td>
-
-                        <!-- ASSIGN MECHANIC -->
-                        <td>
-
-                            <select
-                                class="form-select form-select-sm"
-                                (change)="assignMechanic(booking._id, $event)">
-
-                                <option value="">Select Mechanic</option>
-
-                                <option *ngFor="let mechanic of mechanics"
-                                        [value]="mechanic._id">
-
-                                    {{ mechanic.name }}
-
-                                </option>
-
-                            </select>
-
-                        </td>
-
-                    </tr>
-
-                    <tr *ngIf="!loading && bookings.length === 0">
-                        <td colspan="6" class="text-center p-3">
-                            No bookings found
-                        </td>
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </div>
+    <div>
+      <h2 class="page-title">Booking Status Management</h2>
+      <p class="text-muted mb-0">
+        Manage booking progress and assign mechanics
+      </p>
     </div>
+
+    <span class="badge bg-primary fs-6">
+      {{ bookings.length }} Bookings
+    </span>
+
+  </div>
+
+
+  <!-- BOOKINGS TABLE -->
+  <div class="card booking-card shadow-lg border-0">
+
+    <div class="card-header bg-white">
+      <h5 class="mb-0">All Bookings</h5>
+    </div>
+
+    <div class="table-responsive">
+
+      <table class="table table-hover align-middle mb-0">
+
+        <thead class="table-dark">
+          <tr>
+            <th>Owner </th>
+            <th>Date</th>
+            <th>Bike</th>
+            <th>Bike Number</th>
+            <th>Service</th>
+            <th>Status</th>
+            <th width="160">Change Status</th>
+            <th width="180">Assign Mechanic</th>
+            <th>Mechanic</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let booking of bookings">
+            <td class="fw-semibold">
+              {{ booking.user_id?.fname }} {{ booking.user_id?.lname }}
+            </td>
+
+
+            <!-- DATE -->
+            <td class="text-muted">
+              {{ booking.createdAt | date:'dd MMM yyyy' }}
+            </td>
+
+            <!-- BIKE -->
+            <td>
+              <strong>{{ booking.bike_brand }}</strong>
+              <div class="text-muted small">
+                {{ booking.bike_model }}
+              </div>
+            </td>
+
+            <!-- BIKE NUMBER -->
+            <td class="fw-bold text-primary">
+              {{ booking.bike_number }}
+            </td>
+
+            <!-- SERVICE -->
+            <td>
+              {{ booking.service_type }}
+            </td>
+
+            <!-- STATUS -->
+            <td>
+
+              <span
+                class="badge status-badge"
+                [ngClass]="{
+                  'status-pending': booking.booking_status === 'Pending',
+                  'status-confirmed': booking.booking_status === 'Confirmed',
+                  'status-progress': booking.booking_status === 'In Progress',
+                  'status-completed': booking.booking_status === 'Completed',
+                  'status-cancelled': booking.booking_status === 'Cancelled'
+                }">
+
+                {{ booking.booking_status }}
+
+              </span>
+
+            </td>
+
+            <!-- CHANGE STATUS -->
+            <td>
+
+              <select
+                class="form-select form-select-sm"
+                [(ngModel)]="booking.booking_status"
+                (change)="updateStatus(booking._id, booking.booking_status)">
+
+                <option *ngFor="let status of statusList" [value]="status">
+                  {{ status }}
+                </option>
+
+              </select>
+
+            </td>
+
+            <!-- ASSIGN MECHANIC -->
+            <td>
+
+              <select
+                class="form-select form-select-sm"
+                [value]="booking.assigned_mechanic?._id"
+                (change)="assignMechanic(booking._id, $event)">
+
+                <option value="">Assign Mechanic</option>
+
+                <option
+                  *ngFor="let mechanic of mechanics"
+                  [value]="mechanic._id">
+
+                  {{ mechanic.name }}
+
+                </option>
+
+              </select>
+
+            </td>
+
+            <!-- MECHANIC -->
+            <td>
+
+              <span
+                class="mechanic-name"
+                *ngIf="booking.assigned_mechanic">
+
+                {{ booking.assigned_mechanic.name }}
+
+              </span>
+
+              <span
+                class="text-muted"
+                *ngIf="!booking.assigned_mechanic">
+
+                Not Assigned
+
+              </span>
+
+            </td>
+
+          </tr>
+
+
+          <!-- EMPTY STATE -->
+          <tr *ngIf="!loading && bookings.length === 0">
+
+            <td colspan="8"
+                class="text-center text-muted p-5">
+
+              <i class="bi bi-calendar-x fs-2 d-block mb-2"></i>
+
+              No bookings available
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
 
 </div>

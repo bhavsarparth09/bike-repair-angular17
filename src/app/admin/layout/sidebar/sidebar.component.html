@@ -1,16 +1,71 @@
-<div class="sidebar">
-    <div class="logo">
-        <h2>BikeCare</h2>
-    </div>
+<div class="admin-sidebar">
 
-    <ul class="nav-links">
-        <li><a routerLink="/dashboard" routerLinkActive="active">Dashboard</a></li>
-        <li><a routerLink="/status" routerLinkActive="active">Users Management</a></li>
-        <li><a routerLink="/bookingdetails" routerLinkActive="active">Booking Details</a></li>
-        <li><a routerLink="/contacts" routerLinkActive="active">Contactus Details</a></li>
-        <li><a routerLink="/userdetails" routerLinkActive="active">User Details</a></li>
-         <li><a routerLink="/mechanic-register" routerLinkActive="active">Mechanic Register</a></li>
-         <li><a routerLink="/mechanic-details" routerLinkActive="active">Mechanic Details</a></li>
-        <li><a (click)="logout()">Logout</a></li>
-    </ul>
+  <!-- LOGO -->
+  <div class="sidebar-logo">
+    <i class="bi bi-tools"></i>
+    <h4>BikeCare Admin</h4>
+  </div>
+
+  <!-- MENU -->
+  <ul class="sidebar-menu">
+
+    <li>
+      <a routerLink="/dashboard" routerLinkActive="active">
+        <i class="bi bi-speedometer2"></i>
+        <span>Dashboard</span>
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/status" routerLinkActive="active">
+        <i class="bi bi-calendar-check"></i>
+        <span>Booking Management</span>
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/bookingdetails" routerLinkActive="active">
+        <i class="bi bi-receipt"></i>
+        <span>Booking Details</span>
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/contacts" routerLinkActive="active">
+        <i class="bi bi-envelope"></i>
+        <span>Contact Messages</span>
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/userdetails" routerLinkActive="active">
+        <i class="bi bi-people"></i>
+        <span>User Details</span>
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/mechanic-register" routerLinkActive="active">
+        <i class="bi bi-person-plus"></i>
+        <span>Mechanic Register</span>
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/mechanic-details" routerLinkActive="active">
+        <i class="bi bi-person-badge"></i>
+        <span>Mechanic Details</span>
+      </a>
+    </li>
+
+  </ul>
+
+  <!-- LOGOUT -->
+  <div class="sidebar-logout">
+    <a (click)="logout()">
+      <i class="bi bi-box-arrow-right"></i>
+      <span>Logout</span>
+    </a>
+  </div>
+
 </div>

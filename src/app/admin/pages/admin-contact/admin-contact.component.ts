@@ -21,15 +21,33 @@ export class AdminContactComponent implements OnInit {
   }
 
   loadContacts() {
-    this.http.get<any[]>('http://localhost:5000/api/contact')
-      .subscribe(res => {
-        this.contacts = res;
-      });
-  }
+
+  this.http.get<any[]>(
+    'http://localhost:5000/api/contact',
+    {
+      headers:{
+        Authorization: `Bearer ${localStorage.getItem('token')}`
+      }
+    }
+  )
+  .subscribe({
+    next: (res) => {
+      this.contacts = res;
+    },
+    error: (err) => {
+      console.log("Error loading contacts:", err);
+    }
+  });
+
+}
 
   deleteMessage(id: string) {
     if (confirm("Delete this message?")) {
-      this.http.delete('http://localhost:5000/api/contact/${id}')
+      this.http.delete(`http://localhost:5000/api/contact/${id}`,{
+  headers:{
+    Authorization:`Bearer ${localStorage.getItem('token')}`
+  }
+})
         .subscribe(() => {
           this.loadContacts();
         });

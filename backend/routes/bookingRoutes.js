@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 
 const bookingController = require('../controllers/bookingController');
-const authMiddleware = require('../middleware/authmiddleware');
+const authMiddleware = require('../middleware/authMiddleware');
 
 // Create booking
 router.post('/', authMiddleware, bookingController.createBooking);

@@ -1,0 +1,69 @@
+<section class="booking-section">
+
+<div class="container">
+
+<h2 class="history-title">My Service Bookings</h2>
+
+<div class="booking-grid">
+
+<div class="booking-card" *ngFor="let booking of bookings">
+
+<div class="card-header">
+
+<div class="bike">
+<strong>{{ booking.bike_brand }} {{ booking.bike_model }}</strong>
+<span>{{ booking.bike_number }}</span>
+</div>
+
+<span class="status"
+[ngClass]="{
+'pending': booking.booking_status=='Pending',
+'confirmed': booking.booking_status=='Confirmed',
+'progress': booking.booking_status=='In Progress',
+'completed': booking.booking_status=='Completed'
+}">
+{{ booking.booking_status }}
+</span>
+
+</div>
+
+<div class="card-body">
+
+<div class="detail">
+<label>Service</label>
+<p>{{ booking.service_type }}</p>
+</div>
+
+<div class="detail">
+<label>Mechanic</label>
+<p *ngIf="booking.assigned_mechanic">
+{{ booking.assigned_mechanic.name }}
+</p>
+<p *ngIf="!booking.assigned_mechanic" class="waiting">
+Waiting for assignment
+</p>
+</div>
+
+<div class="detail">
+<label>Time Slot</label>
+<p>{{ booking.time_slot }}</p>
+</div>
+
+<div class="detail">
+<label>Pickup / Drop</label>
+<p>{{ booking.pickup_drop }}</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div *ngIf="bookings.length === 0" class="no-data">
+No bookings found
+</div>
+
+</div>
+
+</section>

@@ -1,114 +1,179 @@
-/* Section background - same theme as services */
+/* =========================
+   PAGE BACKGROUND (LIKE HERO)
+========================= */
 
 .booking-section {
     min-height: 100vh;
-    background: linear-gradient(135deg,
-            #fff3cd 0%,
-            #ffe69c 50%,
-            #fff8e1 100%);
-    padding: 40px 20px;
+    padding: 60px 20px;
+
+    background: linear-gradient(rgba(0,0,0,0.75),
+                rgba(0,0,0,0.75)),
+                url("https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80");
+
+    background-size: cover;
+    background-position: center;
 }
 
-/* Booking card */
+
+/* =========================
+   BOOKING CARD
+========================= */
 
 .booking-card {
     background: white;
-    border-radius: 16px;
+    border-radius: 20px;
     border: none;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
-    transition: all 0.3s ease;
+
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+
+    transition: all 0.35s ease;
 }
 
-.booking-card:hover {
-    transform: translateY(-3px);
+.booking-card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.35);
 }
 
-/* Headings */
 
-.booking-card h3 {
+/* =========================
+   TITLE
+========================= */
+
+.booking-card h3{
     font-weight: 700;
-    color: #212529;
+    letter-spacing: 0.5px;
 }
 
-.booking-card p {
+.booking-card p{
     font-size: 14px;
-    color: #6c757d;
 }
 
-/* Inputs */
+
+/* =========================
+   FORM INPUTS
+========================= */
 
 .form-control,
-.form-select {
+.form-select{
     height: 48px;
-    border-radius: 10px;
+    border-radius: 12px;
     border: 1px solid #dee2e6;
-    padding: 10px 14px;
+
     font-size: 14px;
+
     transition: all 0.25s ease;
 }
 
-/* Focus style */
+
+/* INPUT FOCUS */
 
 .form-control:focus,
-.form-select:focus {
+.form-select:focus{
     border-color: #ffc107;
-    box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+    box-shadow: 0 0 0 0.2rem rgba(255,193,7,0.25);
 }
 
-/* Textarea */
 
-textarea.form-control {
+/* =========================
+   TEXTAREA
+========================= */
+
+textarea.form-control{
     height: auto;
     resize: none;
 }
 
-/* Labels */
 
-.form-label {
+/* =========================
+   LABELS
+========================= */
+
+.form-label{
     font-size: 13px;
     font-weight: 600;
     color: #495057;
 }
 
-/* Radio buttons */
 
-.form-check-input {
+/* =========================
+   RADIO BUTTONS
+========================= */
+
+.form-check-input{
     cursor: pointer;
 }
 
-.form-check-label {
+.form-check-label{
+    cursor: pointer;
     font-size: 14px;
-    cursor: pointer;
 }
 
-/* Selected service field */
 
-input[readonly] {
+/* =========================
+   READONLY INPUT
+========================= */
+
+input[readonly]{
     background: #fff8e1;
-    font-weight: 500;
+    font-weight: 600;
 }
 
-/* Button */
 
-.btn-warning {
-    border-radius: 12px;
+/* =========================
+   BILL SUMMARY CARD
+========================= */
+
+.border.rounded{
+    border-radius: 15px !important;
+    background: #f8f9fa;
+}
+
+.border.rounded h5{
     font-weight: 600;
-    font-size: 15px;
+}
+
+
+/* =========================
+   BUTTON STYLE
+========================= */
+
+.btn-warning{
+    border-radius: 30px;
+    font-weight: 600;
+
     padding: 12px;
+
+    box-shadow: 0 10px 25px rgba(255,193,7,0.45);
+
     transition: all 0.25s ease;
 }
 
-.btn-warning:hover {
-    background-color: #ffca2c;
-    transform: translateY(-1px);
+.btn-warning:hover{
+    background:#ffca2c;
+    transform: translateY(-2px);
 }
 
-/* Mobile improvements */
 
-@media (max-width: 576px) {
+/* =========================
+   RESPONSIVE
+========================= */
 
-    .booking-card {
-        padding: 24px !important;
-    }
+@media (max-width:768px){
+
+.booking-card{
+    padding:30px !important;
+}
+
+}
+
+@media (max-width:576px){
+
+.booking-section{
+    padding:40px 15px;
+}
+
+.booking-card{
+    padding:24px !important;
+}
 
 }

@@ -1,33 +1,23 @@
-.navbar {
-  background-color: #000000; /* Black navbar */
+.navbar{
+position: sticky;
+top: 0;
+z-index: 1000;
 }
 
-.navbar .nav-link {
-  color: #ffc107; /* Yellow links */
+.nav-link{
+font-weight: 500;
+transition: 0.3s;
 }
 
-.navbar .nav-link.active {
-  font-weight: bold;
-  border-bottom: 2px solid #ffc107;
+.nav-link:hover{
+color:#ffc107 !important;
 }
 
-.navbar .btn-warning {
-  background-color: #ffc107;
-  color: #000;
+.nav-link.active{
+color:#ffc107 !important;
+border-bottom:2px solid #ffc107;
 }
 
-.navbar .btn-warning:hover {
-  background-color: #e6b800;
-  color: #000;
-}
-
-.navbar .btn-outline-light {
-  color: #ffc107;
-  border-color: #ffc107;
-}
-
-.navbar .btn-outline-light:hover {
-  color: #000;
-  background-color: #ffc107;
-  border-color: #ffc107;
+.btn-warning{
+font-weight:600;
 }

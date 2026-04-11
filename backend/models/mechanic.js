@@ -4,11 +4,9 @@ const mechanicSchema = new mongoose.Schema({
     name: String,
     email: String,
     phone: String,
-    experience: String,
-    specialization: String,
-    garage: String,
+    experience: String, 
     address: String,
     password: String
 });
 
-module.exports = mongoose.model("Mechanic", mechanicSchema);
+module.exports = mongoose.models.Mechanic || mongoose.model("Mechanic", mechanicSchema);

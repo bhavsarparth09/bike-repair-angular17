@@ -1,54 +1,140 @@
-<div class="container-fluid">
+<div class="bookings-page container-fluid p-4">
 
-    <h2 class="mb-4">All Bookings</h2>
+  <!-- PAGE HEADER -->
+  <div class="page-header d-flex justify-content-between align-items-center mb-4">
 
-    <div class="card shadow-sm">
-        <div class="card-body p-0">
-
-            <table class="table table-striped table-hover mb-0">
-                <thead class="table-dark">
-                    <tr>
-                        <th>Owner Name</th>
-                        <th>Bike</th>
-                        <th>Bike Number</th>
-                        <th>Service</th>
-                        <th>Problem Description</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr *ngFor="let booking of bookings">
-                        <td>
-                            {{ booking.user_id?.fname }} {{ booking.user_id?.lname }}
-                        </td>
-                        <td>{{ booking.bike_brand }} {{ booking.bike_model }}</td>
-                        <td>{{ booking.bike_number }}</td>
-                        <td>{{ booking.service_type }}</td>
-                        <td>{{ booking.problem_desc || '—' }}</td>
-                        <td>
-                            <span class="badge" [ngClass]="{
-      'bg-warning text-dark': booking.booking_status === 'Pending',
-      'bg-primary': booking.booking_status === 'Confirmed',
-      'bg-info': booking.booking_status === 'In Progress',
-      'bg-success': booking.booking_status === 'Completed',
-      'bg-danger': booking.booking_status === 'Cancelled'
-    }">
-                                {{ booking.booking_status }}
-                            </span>
-                        </td>
-                    </tr>
-
-                    <tr *ngIf="!loading && bookings.length === 0">
-                        <td colspan="6" class="text-center p-3">
-                            No bookings found
-                        </td>
-                    </tr>
-                </tbody>
-
-            </table>
-
-        </div>
+    <div>
+      <h2 class="page-title">Booking Management</h2>
+      <p class="text-muted mb-0">
+        View and manage all service bookings
+      </p>
     </div>
+
+    <div class="booking-count badge bg-primary fs-6">
+      {{ filteredBookings.length }} Bookings
+    </div>
+
+  </div>
+
+
+  <!-- BOOKING CARD -->
+  <div class="bookings-card card shadow-lg border-0">
+
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+
+      <h5 class="mb-0">All Bookings</h5>
+
+      <input
+        type="text"
+        class="form-control search-box"
+        placeholder="Search booking..."
+        style="max-width:250px"
+        [(ngModel)]="searchText"
+      />
+
+    </div>
+
+
+    <!-- TABLE -->
+    <div class="table-responsive">
+
+      <table class="table table-hover align-middle mb-0">
+
+        <thead class="table-dark">
+          <tr>
+            <th>Owner</th>
+            <th>Bike</th>
+            <th>Bike Number</th>
+            <th>Service</th>
+            <th>Date</th>
+            <th>Problem</th>
+            <th>Mechanic</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let booking of filteredBookings">
+
+            <td class="fw-semibold">
+              {{ booking.user_id?.fname }} {{ booking.user_id?.lname }}
+            </td>
+
+            <td>
+              {{ booking.bike_brand }} {{ booking.bike_model }}
+            </td>
+
+            <td class="fw-bold text-primary">
+              {{ booking.bike_number }}
+            </td>
+
+            <td>
+              {{ booking.service_type }}
+            </td>
+
+            <td class="text-muted">
+              {{ booking.createdAt | date:'dd MMM yyyy' }}
+            </td>
+
+            <td class="problem-text">
+              {{ booking.problem_desc || '-' }}
+            </td>
+
+            <td>
+              <span *ngIf="booking.assigned_mechanic">
+                {{ booking.assigned_mechanic.name }}
+              </span>
+
+              <span *ngIf="!booking.assigned_mechanic" class="text-muted">
+                Not Assigned
+              </span>
+            </td>
+
+            <td>
+
+              <span
+                class="badge"
+                [ngClass]="{
+                  'bg-warning text-dark': booking.booking_status === 'Pending',
+                  'bg-primary': booking.booking_status === 'Confirmed',
+                  'bg-info': booking.booking_status === 'In Progress',
+                  'bg-success': booking.booking_status === 'Completed',
+                  'bg-danger': booking.booking_status === 'Cancelled'
+                }">
+
+                {{ booking.booking_status }}
+
+              </span>
+
+            </td>
+
+          </tr>
+
+
+          <!-- EMPTY STATE -->
+          <tr *ngIf="!loading && filteredBookings.length === 0">
+
+            <td colspan="8" class="text-center p-5 text-muted">
+
+              <i class="bi bi-calendar-x fs-1 mb-3"></i>
+
+              <h5>No Bookings Found</h5>
+
+              <p class="mb-0">
+                Bookings will appear here when users book services.
+              </p>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
 
 </div>

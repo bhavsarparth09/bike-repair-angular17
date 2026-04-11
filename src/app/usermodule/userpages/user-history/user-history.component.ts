@@ -5,10 +5,11 @@ import { HttpClient } from '@angular/common/http';
 import { ToastService } from '../../../guest/pages/services/toast.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faPenToSquare, faTrash } from '@fortawesome/free-solid-svg-icons';
+import { RouterModule } from '@angular/router';
 @Component({
   selector: 'app-user-history',
   standalone: true,
-  imports: [CommonModule, FormsModule, FontAwesomeModule],
+  imports: [CommonModule, FormsModule, FontAwesomeModule, RouterModule],
   templateUrl: './user-history.component.html',
   styleUrl: './user-history.component.css'
 })

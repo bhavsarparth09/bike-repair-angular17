@@ -1,12 +1,33 @@
 /* =========================
+   GLOBAL FIX
+========================= */
+:host {
+    display: block;
+    overflow-x: hidden; /* prevent horizontal scroll */
+}
+
+/* Make sure html & body also prevent horizontal overflow */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* =========================
    HERO SECTION
 ========================= */
 .hero {
-    background: linear-gradient(rgba(0, 0, 0, 0.6),
-            rgba(0, 0, 0, 0.6)),
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
         url("https://images.unsplash.com/photo-1519681393784-d120267933ba");
     background-size: cover;
     background-position: center;
+    width: 100%; /* Use % instead of vw */
+    max-width: 100%; /* prevent overflow */
+    overflow: hidden;
+    margin: 0 auto;
+    box-sizing: border-box;
 }
 
 .hero h1 {

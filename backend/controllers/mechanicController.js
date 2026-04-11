@@ -7,6 +7,8 @@ exports.registerMechanic = async (req, res) => {
 
   try {
 
+    console.log(req.body); // 👈 add this
+
     const mechanic = new Mechanic(req.body);
 
     await mechanic.save();
@@ -17,7 +19,13 @@ exports.registerMechanic = async (req, res) => {
     });
 
   } catch (error) {
-    res.status(500).json({ message: error.message });
+
+    console.log(error); // 👈 important
+
+    res.status(500).json({
+      message: error.message
+    });
+
   }
 
 };

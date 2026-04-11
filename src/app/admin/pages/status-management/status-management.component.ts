@@ -1,14 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-status-management',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './status-management.component.html',
-  styleUrl: './status-management.component.css'
+  styleUrls: ['./status-management.component.css']
 })
 export class StatusManagementComponent implements OnInit {
 
@@ -81,8 +82,15 @@ export class StatusManagementComponent implements OnInit {
     ).subscribe({
 
       next: () => {
+
         this.toastr.success('Booking status updated');
-        this.loadBookings();
+
+        const booking = this.bookings.find(b => b._id === bookingId);
+
+        if (booking) {
+          booking.booking_status = status;
+        }
+
       },
 
       error: () => {
@@ -104,7 +112,19 @@ export class StatusManagementComponent implements OnInit {
     ).subscribe({
 
       next: () => {
+
         this.toastr.success('Mechanic assigned successfully');
+
+        const booking = this.bookings.find(b => b._id === bookingId);
+
+        if (booking) {
+
+          const mechanic = this.mechanics.find(m => m._id === mechanicId);
+
+          booking.assigned_mechanic = mechanic;
+
+        }
+
       },
 
       error: () => {

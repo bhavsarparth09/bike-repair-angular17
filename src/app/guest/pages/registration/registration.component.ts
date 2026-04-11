@@ -19,6 +19,7 @@ export class RegistrationComponent {
     lname: '',
     mnumber: '',
     email: '',
+    gender:'',
     address: '',
     password: ''
   };

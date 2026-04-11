@@ -1,0 +1,32 @@
+.page-title{
+    font-weight:700;
+}
+
+.messages-card{
+    border-radius:12px;
+}
+
+.table td{
+    vertical-align:middle;
+}
+
+.message-text{
+    max-width:450px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.search-box{
+    border-radius:20px;
+    padding:6px 15px;
+}
+
+.empty-state i{
+    color:#6c757d;
+}
+
+.table-hover tbody tr:hover{
+    background:#f8f9fa;
+    transition:0.2s;
+}
